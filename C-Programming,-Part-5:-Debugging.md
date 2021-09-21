@@ -134,7 +134,7 @@ int main() {
 // 使用 gcc -fsanitize=thread -pie -fPIC -ltsan -g simple_race.c 編譯
 ```
 我們可以看到，在 Global 變量上有一個競爭條件。主線程和用 pthread_create 創建的線程都會同時嘗試更改這個值。但是，ThreadSanitizer 能抓得到嗎?
-```cpp
+```
 $ ./a.out
 ==================
 WARNING: ThreadSanitizer: data race (pid=28888)
