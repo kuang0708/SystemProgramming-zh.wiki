@@ -111,7 +111,7 @@ Valgrind 是一個非常有效的在運行時檢查錯誤的工具。在這種�
 
 更多信息可以參考[官網](http://valgrind.org/docs/manual/quick-start.html)。
 ## Tsan
-ThreadSanitizer 是谷歌的一個工具，內置在 clang(和gcc) 中，用於幫助您檢測代碼中的競爭條件。有關該工具的更多信息，請參見 Github wiki。
+ThreadSanitizer 是谷歌的一個工具，內置在 clang (和 gcc ) 中，用於幫助您檢測代碼中的競爭條件。有關該工具的更多信息，請參見 Github wiki。
 
 注意，使用 tsan 運行會降低代碼的速度。
 ```cpp
