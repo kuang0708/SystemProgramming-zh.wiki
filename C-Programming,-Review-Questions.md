@@ -6,7 +6,7 @@
 * 運算符字符
 * Sizeof x vs x*
 * Heap 記憶體中
-* 調用Heap 分配
+* 調用 Heap 分配
 * 順從的指標
 * 取址運算符
 * 指標的算術
@@ -18,8 +18,8 @@
 * 記憶體越界錯誤
 * 靜態記憶體
 * fileio POSIX vs. C library
-* C io fprintf和printf
-* POSIX文件IO (讀，寫，打開)
+* C io fprintf 和 printf
+* POSIX 文件 IO (讀，寫，打開)
 * Buffering 的標準輸出
 # 問題/練習
 * 下面打印出來的是什麼
@@ -60,7 +60,7 @@
       * `*((int)(ptr + 1)) + 3`
 
 * 我們如何防止 double free errors?
-* 打印字符串、`int`或`char`的printf說明符是什麼?
+* 打印字符串、`int`或`char`的 printf 說明符是什麼?
 * 以下代碼有效嗎?如果是這樣,為什麼?輸出位於哪裡?
 > 
     char *foo(int var){
