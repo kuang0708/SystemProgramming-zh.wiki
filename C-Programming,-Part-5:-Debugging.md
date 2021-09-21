@@ -75,7 +75,7 @@ int main(void)
 ```
 讓我們看看 Valgrind 將輸出什麼(這個程序編譯和運行時沒有錯誤)。
 
- >   
+      
 ==29515== Memcheck, a memory error detector
 ==29515== Copyright (C) 2002-2015, and GNU GPL'd, by Julian Seward et al.
 ==29515== Using Valgrind-3.11.0 and LibVEX; rerun with -h for copyright info
@@ -104,7 +104,7 @@ int main(void)
 ==29515== 
 ==29515== For counts of detected and suppressed errors, rerun with: -v
 ==29515== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
-
+    
 **無效寫入**:它檢測到我們的堆塊溢出(在已分配的塊之外寫入)
 **絕對丟失**:記憶體洩漏——您可能忘記釋放記憶體塊了
 Valgrind 是一個非常有效的在運行時檢查錯誤的工具。在這種行為方面， C 語言是非常特殊的，所以在編譯完程序後，您可以使用 Valgrind 來修復編譯器可能無法捕獲的錯誤，這些錯誤通常發生在程序運行時。
