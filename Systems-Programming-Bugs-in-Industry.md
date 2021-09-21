@@ -1,12 +1,12 @@
 ## 小心!
-下面是所有導致系統崩潰的著名bug。如果您想使用它們提供的任何啟動器代碼進行試驗，請小心，因為您可能會丟失重要的文件，甚至系統的可用性。
+下面是所有導致系統崩潰的著名 bug 。如果您想使用它們提供的任何啟動器代碼進行試驗，請小心，因為您可能會丟失重要的文件，甚至系統的可用性。
 
-在課程開始的時候，你可能無法理解其中的很多內容。隨著我們的深入，越來越多的漏洞將變得清晰。系統編程不需要只用C語言!
+在課程開始的時候，你可能無法理解其中的很多內容。隨著我們的深入，越來越多的漏洞將變得清晰。系統編程不需要只用 C 語言!
 
-## 基本內存/ C bug
+## 基本內存 / C bug
 [Vulnerabilities in IOHIDeous, Mac OS X](https://siguza.github.io/IOHIDeous/)
 [Heartbleed](https://xkcd.com/1354/)
-[PHP Memory Bug ](https://www.inulledmyself.com/2015/05/exploiting-memory-corruption-bugs-in.html)--請不要使用PHP
+[PHP Memory Bug ](https://www.inulledmyself.com/2015/05/exploiting-memory-corruption-bugs-in.html)--請不要使用 PHP 
 
 ["Cloudbleed"](https://bugs.chromium.org/p/project-zero/issues/detail?id=1139)
 
