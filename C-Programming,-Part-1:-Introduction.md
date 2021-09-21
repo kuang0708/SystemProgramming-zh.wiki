@@ -21,7 +21,7 @@
         printf("Hello World\n");
         return 0; 
     }
-## 為什麼我們使用 '#include <stdio.h>'?
+## 為什麼我們使用 `#include <stdio.h>`?
 人性是懶惰的!我們不想宣告 `printf` 函數。幸好，它已經在 `stdio.h` 中為我們完成了。`#include` 包含文件的內容，作為要編譯的文件的一部分。
 
 具體來說，`#include` 接受位於作業系統某處的文件 `stdio.h` (代表標準輸入 `stdin` 和輸出 `stdio`)，複製其內容，並將其替換為 `#include` 所在的位置。
@@ -53,7 +53,7 @@
 
     *ptr = 0; // 寫入一些記憶體
 C 將做的是接受指標的類型，它是一個 `int` 類型，並從指標的開始寫入 `sizeof(int)` 個字元，這意味著字元 `0x1000`,  `0x1001`, `0x1002`, `0x1003` 將全部為零。寫入的字元數取決於指標類型。它對所有的基本類型都是一樣的，但結構有一點不同。
-## 甚麼是指標運算?
+## 什麼是指標運算?
 你可以將整數加到指標上。但是，指標類型用於確定指標的增量大小。對於char指標，這很簡單，因為字符總是一個字節:
 
     char *ptr = "Hello"; // ptr保存'H'的記憶體位置
@@ -84,16 +84,16 @@ C 將做的是接受指標的類型，它是一個 `int` 類型，並從指標�
     char *temp_ptr1 = (char*) ptr1;
     int *offset = (int*)(temp_ptr1 + sizeof(int)*4);
 來獲取值。**每次你做指標運算的時候，深呼吸，確保你正在移動的字節數是你認為你正在移動的。**
-## 甚麼是無效指標?
+## 什麼是無效指標?
 沒有類型的指標(非常類似於void變量)。當你正在處理未知的數據類型或在C程式與其他編程語言之間進行交互時，會使用無效指標。你可以把它看作一個原始指標，或者只是一個記憶體位址。因為void類型沒有大小，所以不能直接對其進行讀寫。例如
 
     void *give_me_space = malloc(10);
     char *string = give_me_space;
 這並不需要強制類型轉換，因為C會自動將`void*`提升為合適的類型。注意:
 
-gcc和clang並不完全符合ISO-C標準，這意味著它們將允許您在無效指標上進行算術運算。他們會把它當作一個char指標，但不會這樣做，因為它可能不適用於所有的編譯器!
-## ' printf '呼叫寫入還是寫入呼叫' printf ' ?
-`printf`呼叫`write`。 `printf`包含一個內部緩衝區，因此，為了提高性能，`printf`不能在每次呼叫`printf`時都呼叫`write`。 `printf`是一個C庫函數。 `write`是一個系統呼叫，正如我們所知，系統呼叫是昂貴的。另一方面，`printf`使用的緩衝區在這一點上更適合我們的需要
+gcc 和 clang 並不完全符合 ISO-C 標準，這意味著它們將允許您在無效指標上進行算術運算。他們會把它當作一個 char 指標，但不會這樣做，因為它可能不適用於所有的編譯器!
+## `printf` 呼叫寫入還是寫入呼叫 `printf`?
+`printf` 呼叫 `write`。 `printf` 包含一個內部緩衝區，因此，為了提高性能，`printf` 不能在每次呼叫 `printf` 時都呼叫 `write`。`printf` 是一個 C 函式庫中的函式。 `write` 是一個系統呼叫，正如我們所知，系統呼叫的成本是昂貴的。另一方面，`printf` 使用的緩衝區在這一點上更適合我們的需要
 ## 如何輸出指標值?整數?字符串?
 對指使用格式說明符“%p”，對整數使用格式說明符“%d”，對字符串使用格式說明符“%s”。可以在[這裡](http://www.cplusplus.com/reference/cstdio/printf/)找到所有格式說明符的完整列表
 
@@ -120,7 +120,7 @@ gcc和clang並不完全符合ISO-C標準，這意味著它們將允許您在無�
     return 0;
 [Strings as Pointers & Arrays @ BU](https://www.cs.bu.edu/teaching/c/string/intro/)
 ## 如何標準的將輸出保存到檔案中?
-最簡單的方法: 運行您的程式並使用 shell 進行 redirectoin，例如:
+最簡單的方法: 運行您的程式並使用 shell 進行 redirection，例如:
 
     ./program > output.txt
 
