@@ -57,7 +57,7 @@ char** ptr = malloc(10); //0x100
 ptr[0] = malloc(20); //0x200
 ptr[1] = malloc(20); //0x300
 ```
-```cpp
+```
   * `ptr + 2`
   * `ptr + 4`
   * `ptr[0] + 4`
