@@ -11,7 +11,7 @@
 ["Cloudbleed"](https://bugs.chromium.org/p/project-zero/issues/detail?id=1139)
 
 ## 著名的競爭條件
-[Making money on digital ocean,](https://josipfranjkovic.blogspot.com/2015/04/race-conditions-on-facebook.html)[Awesome Race Condition, ](https://mailinator.blogspot.com/2009/06/beautiful-race-condition.html)[Bitcoin Race Conditions,](https://www.josipfranjkovic.com/blog/race-conditions-on-web)[Dirty Cow, My Favorite,](https://github.com/dirtycow/dirtycow.github.io/wiki/VulnerabilityDetails)[Hyper Threading,](http://gallium.inria.fr/blog/intel-skylake-bug/)[Kernel Race Conditions](https://seclists.org/oss-sec/2013/q1/326)不是bug，但仍然很酷--[Random number race generation](https://github.com/dasmithii/RCRand)
+[Making money on digital ocean,](https://josipfranjkovic.blogspot.com/2015/04/race-conditions-on-facebook.html)[Awesome Race Condition, ](https://mailinator.blogspot.com/2009/06/beautiful-race-condition.html)[Bitcoin Race Conditions,](https://www.josipfranjkovic.com/blog/race-conditions-on-web)[Dirty Cow, My Favorite,](https://github.com/dirtycow/dirtycow.github.io/wiki/VulnerabilityDetails)[Hyper Threading,](http://gallium.inria.fr/blog/intel-skylake-bug/)[Kernel Race Conditions](https://seclists.org/oss-sec/2013/q1/326)不是 bug ，但仍然很酷--[Random number race generation](https://github.com/dasmithii/RCRand)
 
 ## 記憶的東西
 [Memory Allocation in Python,](https://lukasa.co.uk/2016/12/Debugging_Your_Operating_System/?hn=1)
