@@ -26,7 +26,7 @@ hello_string[9] = 't'; //segfault!!
 strcpy(hello_string, "Hello Person!");
 ```
 ## 記住 NULL 字節!
-忘記用NULL結束字符串對字符串有很大的影響!邊界檢查很重要。 wiki書中提到的重點錯誤部分原因就是這個。
+忘記用 NULL 結束字符串對字符串有很大的影響!邊界檢查很重要。 wiki書中提到的重點錯誤部分原因就是這個。
 ## 我在哪裡可以找到所有這些功能的深入和任務綜合解釋?
 [Right Here!](https://linux.die.net/man/3/string)
 ## 字符串信息/比較: `strlen` `strcmp`
