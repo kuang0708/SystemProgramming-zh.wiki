@@ -72,9 +72,9 @@ int main(void)
    dummy_function();
    return 0;
 }
-
-讓我們看看 Valgrind 將輸出什麼(這個程序編譯和運行時沒有錯誤)。
 ```
+讓我們看看 Valgrind 將輸出什麼(這個程序編譯和運行時沒有錯誤)。
+
  >   
 ==29515== Memcheck, a memory error detector
 ==29515== Copyright (C) 2002-2015, and GNU GPL'd, by Julian Seward et al.
