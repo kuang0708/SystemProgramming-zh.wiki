@@ -1,34 +1,34 @@
-## 想要快速了解C嗎?
-* 繼續閱讀下面的C編程速成課程
-* 然後看[C Gotchas wiki page.](https://github.com/angrave/SystemProgramming/wiki/C-Programming%2C-Part-3%3A-Common-Gotchas)
-* 再學習[text I/O](https://github.com/angrave/SystemProgramming/wiki/C-Programming%2C-Part-2%3A-Text-Input-And-Output)
-* 在[ Lawrence's intro videos](http://cs-education.github.io/sys/#/lessons)中放鬆一下吧(你也可以用瀏覽器中的虛擬機來玩!)
+## 想要快速了解 C 嗎?
+* 繼續閱讀下面的 C 編程速成課程
+* 然後看 [C Gotchas wiki page.](https://github.com/angrave/SystemProgramming/wiki/C-Programming%2C-Part-3%3A-Common-Gotchas)
+* 再學習 [text I/O](https://github.com/angrave/SystemProgramming/wiki/C-Programming%2C-Part-2%3A-Text-Input-And-Output)
+* 在 [Lawrence's intro videos](http://cs-education.github.io/sys/#/lessons) 中放鬆一下吧 (你也可以用瀏覽器中的虛擬機來玩!)
 ## 外部資源
-* [Learn X in Y](https://learnxinyminutes.com/docs/c/)(強烈推薦瀏覽!)
+* [Learn X in Y](https://learnxinyminutes.com/docs/c/) (強力推薦!)
 * [C for C++/Java Programmers](https://course.ccs.neu.edu/com3620/parent/C-for-Java-C++/c-for-c++-alt.html)
 * [C Tutorial by Brian Kernighan](http://www.lysator.liu.se/c/bwk-tutor.html)
 * [c faq](http://c-faq.com/)
 * [C Bootcamp](https://gribblelab.org/CBootCamp/index.html)
 * [C/C++ function reference](http://www.cplusplus.com/reference/clibrary/)
 * [gdb (Gnu debugger) tutorial ](http://www.unknownroad.com/rtfm/gdbtut/gdbtoc.html)提示:使用"-tui"命令行參數運行gdb，以獲得調試器的全屏版本。
-* 在這加入你最喜歡的連結
-## C的課程介紹
+
+## C 的課程介紹
 請為我修正打字錯誤和格式錯誤，並添加有用的鏈接
-## 如何用C語言編寫一個完整的hello world程式?
+## 如何用 C 語言編寫一個完整的 hello world 程式?
 
     #include <stdio.h>
     int main(void) { 
         printf("Hello World\n");
         return 0; 
     }
-## 為什麼我們使用'#include <stdio.h>'?
-我們懶惰!我們不想聲明`printf`函數。它已經在文件'`stdio.h`'中為我們完成了。 `#include`包含文件的文本，作為要編譯的文件的一部分。
+## 為什麼我們使用 '#include <stdio.h>'?
+人性是懶惰的!我們不想宣告 `printf` 函數。幸好，它已經在 `stdio.h` 中為我們完成了。`#include` 包含文件的內容，作為要編譯的文件的一部分。
 
-具體來說，`#include`指令接受位於操作系統某處的文件`stdio.h`(代表標準輸入和輸出)，複製文本，並將其替換為`#include`所在的位置。
-### C字符串是如何表示的?
-它們在記憶體中被表示為字符。字符串的末尾包含一個NULL(0)字節。所以“ABC”需要四(4)個字節`[A, B, C, ' \ 0 ']`。找出C字符串長度的唯一方法是持續讀取記憶體，直到找到NULL字節。C字符總是恰好每個字節。
+具體來說，`#include` 接受位於作業系統某處的文件 `stdio.h` (代表標準輸入 `stdin` 和輸出 `stdio`)，複製其內容，並將其替換為 `#include` 所在的位置。
+### C 語言的字串是如何表示的?
+它們在記憶體中被表示為字元。字串的末尾包含一個 NULL(0) 字節。所以 `ABC` 需要 4 個字節 `[A, B, C, '\0']`。找出 C 字符串長度的唯一方法是持續讀取記憶體，直到找到 NULL 字節。
 
-當您在表達式中編寫字符串字面值“`ABC`”時，字符串字面值計算為char指標(`char `*)，它指向字符串的第一個字節/char。這意味著下面示例中的ptr將保存字符串中第一個字符的記憶體地址。
+當您在表達式中宣告字串值為 `ABC` 時，字串值的型別會是 char 指標 (`char*`)，它指向字串的第一個字元。這意味著下面範例中的 ptr 將存放字串中第一個字元的記憶體位址。
     
     char *ptr = "ABC"
 初始化字符串的一些常見方法包括:
@@ -38,21 +38,21 @@
     char str[]={'A','B','C','\0'};
 
 ## 你要如何宣告指標?
-指標指向一個記憶體地址。指標的類型很有用——它告訴編譯器需要讀/寫多少字節。你可以如下聲明一個指標。
+指標指向一個記憶體位址。指標的類型很有用——它告訴編譯器需要讀/寫多少字節。你可以如下聲明一個指標。
 
     int *ptr1;
     char *ptr2;
 由於C語言的語法，`int*`或任何指標實際上不是它自己的類型。必須在每個指標變量前面加上星號。一個常見的問題是
 
     int* ptr3, ptr4;
-將只聲明`*ptr3`為指標。 `ptr4`實際上是一個普通的int變量。要修復這個聲明，請將`*`放在指標前面
+將只聲明 `*ptr3` 為指標。`ptr4` 實際上是一個普通的 int 變量。要修復這個聲明，請將 `*` 放在指標前面
 
     int *ptr3, *ptr4;
 ## 如何使用指標讀/寫一些記憶體?
-假設我們聲明了一個指標`int *ptr`。為了便於討論，我們假設ptr指向記憶體地址`0x1000`。如果要寫入指標，可以解除引用並賦值`*ptr`。
+假設我們聲明了一個指標 `int *ptr`。為了便於討論，我們假設 ptr 指向記憶體位址 `0x1000`。如果要寫入指標，可以 **[dereference](https://en.wikipedia.org/wiki/Dereference_operator)** 並賦值 `*ptr`。
 
     *ptr = 0; // 寫入一些記憶體
-C將做的是接受指標的類型，它是一個`int`類型，並從指標的開始寫入`sizeof(int)`字節，這意味著字節`0x1000,` `0x1001`, `0x1002`, `0x1003`將全部為零。寫入的字節數取決於指標類型。它對所有的基本類型都是一樣的，但結構有一點不同。
+C 將做的是接受指標的類型，它是一個 `int` 類型，並從指標的開始寫入 `sizeof(int)` 個字元，這意味著字元 `0x1000`,  `0x1001`, `0x1002`, `0x1003` 將全部為零。寫入的字元數取決於指標類型。它對所有的基本類型都是一樣的，但結構有一點不同。
 ## 甚麼是指標運算?
 你可以將整數加到指標上。但是，指標類型用於確定指標的增量大小。對於char指標，這很簡單，因為字符總是一個字節:
 
@@ -85,7 +85,7 @@ C將做的是接受指標的類型，它是一個`int`類型，並從指標的�
     int *offset = (int*)(temp_ptr1 + sizeof(int)*4);
 來獲取值。**每次你做指標運算的時候，深呼吸，確保你正在移動的字節數是你認為你正在移動的。**
 ## 甚麼是無效指標?
-沒有類型的指標(非常類似於void變量)。當你正在處理未知的數據類型或在C程式與其他編程語言之間進行交互時，會使用無效指標。你可以把它看作一個原始指標，或者只是一個記憶體地址。因為void類型沒有大小，所以不能直接對其進行讀寫。例如
+沒有類型的指標(非常類似於void變量)。當你正在處理未知的數據類型或在C程式與其他編程語言之間進行交互時，會使用無效指標。你可以把它看作一個原始指標，或者只是一個記憶體位址。因為void類型沒有大小，所以不能直接對其進行讀寫。例如
 
     void *give_me_space = malloc(10);
     char *string = give_me_space;
@@ -111,23 +111,23 @@ gcc和clang並不完全符合ISO-C標準，這意味著它們將允許您在無�
     printf("%d", *ptr); //顯示ptr的整數內容
     return 0;
 
-字符串的例子:
+字串的例子:
 
     char *str = (char *) malloc(256 * sizeof(char));
     strcpy(str, "Hello there!");
-    printf("%p\n", str); // 顯示heao的地址
+    printf("%p\n", str); // 顯示 heao 的位址
     printf("%s", str);
     return 0;
 [Strings as Pointers & Arrays @ BU](https://www.cs.bu.edu/teaching/c/string/intro/)
 ## 如何標準的將輸出保存到檔案中?
-最簡單的方法:運行您的程式並使用shell重新定向，例如。
+最簡單的方法: 運行您的程式並使用 shell 進行 redirectoin，例如:
 
     ./program > output.txt
 
     #To read the contents of the file,
     cat output.txt
 
-更複雜的方法:關閉(1)，然後使用open重新打開文件描述符。看到[http://cs-education.github.io/sys/#chapter/0/section/3/activity/0](http://cs-education.github.io/sys/#chapter/0/section/3/activity/0)
+更複雜的方法: close(1)，然後使用 open 重新打開 file descriptor。看到 [http://cs-education.github.io/sys/#chapter/0/section/3/activity/0](http://cs-education.github.io/sys/#chapter/0/section/3/activity/0)
 [Strings as Pointers & Arrays @ BU](https://www.cs.bu.edu/teaching/c/string/intro/)
 ## 指標和陣列有什麼區別?舉例說明某件事你可以用其中一件而不能用另一件。
 
@@ -136,7 +136,7 @@ gcc和clang並不完全符合ISO-C標準，這意味著它們將允許您在無�
 
 舉例
 
-陣列名稱指向數組的第一個字節。 `ary`和`ptr`都可以打印出來:
+陣列名稱指向數組的第一個字節。 `ary` 和 `ptr` 都可以打印出來:
 
     char ary[] = "Hello";
     char *ptr = "Hello";
@@ -146,12 +146,12 @@ gcc和clang並不完全符合ISO-C標準，這意味著它們將允許您在無�
 
 陣列是可變的，所以我們可以改變它的內容(注意不要寫超出數組末尾的字節)。幸運的是，“世界”並不比“你好”長
 
-在本例中，char指標`ptr`指向一些只讀記憶體(靜態分配的字符串字面值存儲在其中)，因此不能更改這些內容。
+在本例中，char 指標 `ptr` 指向一些只讀記憶體(靜態分配的字符串字面值存儲在其中)，因此不能更改這些內容。
 
     strcpy(ary, "World"); // 可以
     strcpy(ptr, "World"); // 無法- 分割錯誤(崩潰)
 
-但是，與陣列不同的是，我們可以將`ptr`改為指向另一塊記憶體，
+但是，與陣列不同的是，我們可以將 `ptr` 改為指向另一塊記憶體，
 
     ptr = "World"; // 可以!
     ptr = ary; // 可以!
