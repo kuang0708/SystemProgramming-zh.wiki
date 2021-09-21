@@ -1,8 +1,7 @@
 # Strings, Structs, and Gotcha's
 ## 甚麼是 string ?
 ![](https://camo.githubusercontent.com/c0e91fa1595480f4e1ba8d05d56dcb42bef05f685d83dfed7d6511a358136302/68747470733a2f2f692e696d6775722e636f6d2f43677378795a622e706e67)
-在C語言中，由於歷史原因，我們使用以 [Null結尾](https://en.wikipedia.org/wiki/Null-terminated_string)的字符串而不是以[Length Prefixed](https://en.wikipedia.org/wiki/String_(computer_science)#Length-prefixed) 的字符串。對於您的日常編程來說，這意味著您需要記住 null 字符!在 C 語言中，字符串被定義為一串字節，直到你達到'\0'或 
- Null字節。
+在C語言中，由於歷史原因，我們使用以 [Null結尾](https://en.wikipedia.org/wiki/Null-terminated_string)的字符串而不是以[Length Prefixed](https://en.wikipedia.org/wiki/String_(computer_science)#Length-prefixed) 的字符串。對於您的日常編程來說，這意味著您需要記住 null 字符!在 C 語言中，字符串被定義為一串字節，直到你達到'\0'或  Null 字節。
 ## Two places for strings
 當你定義一個常量字符串 (即`char* str = "constant"`形式的字符串)時，該字符串存儲在**read-only**的數據段或代碼段中，這意味著任何修改字符串的嘗試都會導致段錯誤。
 
@@ -26,7 +25,7 @@ hello_string[9] = 't'; //segfault!!
 ```cpp
 strcpy(hello_string, "Hello Person!");
 ```
-## 記住NULL字節!
+## 記住 NULL 字節!
 忘記用NULL結束字符串對字符串有很大的影響!邊界檢查很重要。 wiki書中提到的重點錯誤部分原因就是這個。
 ## 我在哪裡可以找到所有這些功能的深入和任務綜合解釋?
 [Right Here!](https://linux.die.net/man/3/string)
@@ -47,7 +46,7 @@ strcpy(hello_string, "Hello Person!");
 
 `char *strstr(const char *haystack, const char *needle) `同上，但這次是一個字符串！
 ## 字符串標記: `strtok`
-一個危險但有用的函數strtok接受一個字符串並對其進行標記。這意味著它將把字符串轉換成單獨的字符串。這個函數有很多規格，所以請閱讀手冊，下面是一個虛構的例子。
+一個危險但有用的函數 strtok 接受一個字符串並對其進行標記。這意味著它將把字符串轉換成單獨的字符串。這個函數有很多規格，所以請閱讀手冊，下面是一個虛構的例子。
 ```cpp
 #include <stdio.h>
 #include <string.h>
