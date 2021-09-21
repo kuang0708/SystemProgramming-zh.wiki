@@ -117,7 +117,7 @@ char *result = fgets(buffer, sizeof(buffer), stdin);
 ```
 如果出現錯誤或到達文件末尾，則結果為 NULL。注意，與 `gets` 不同，`fgets` 將換行複製到 buffer，您可能想要丟棄它:
 ```cpp
-if (!result) { return; /* 沒有數據-不讀取buffer的內容 */}
+if (!result) { return; /* 沒有數據-不讀取 buffer 的內容 */}
 
 int i = strlen(buffer) - 1;
 if (buffer[i] == '\n') 
@@ -140,10 +140,10 @@ buffer[chars-1] = '\0';
 
 // 閱讀下一行
 // 已經存在的buffer將會被重新使用，或是，如果是必要的，
-// 它將會是 `free`'d ，為一個新的且更大的 buffer 會`malloc`'d
+// 它將會是 `free`'d ，為一個新的且更大的 buffer 會 `malloc`'d
 chars = getline(&buffer, &size, stdin);
 
-// 接著...不要忘記釋放buffer!
+// 接著...不要忘記釋放 buffer!
 free(buffer);
 ```
 
