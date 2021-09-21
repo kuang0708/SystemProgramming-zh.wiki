@@ -19,6 +19,9 @@ Welcome to the SystemProgramming-zh wiki!
 標題: 緩衝區溢出的實際案例
 著名的例子可以參考: Heart Bleed (對大小不足的緩衝區執行 memcpy)。簡單的例子: 在確定所需的記憶體大小後，使用了 strcpy，卻忘記給 strlen 加上 1。
 
+- 中英混用時中間要以空白區隔
+- 中英混用時遇到標點符號可以不使用空白區隔
+- 若翻譯完後會造成用詞不精確，應使用原文表達，如: `解參考`可以改回 `Dereference` 會更易懂。
 
 # Contents
 
