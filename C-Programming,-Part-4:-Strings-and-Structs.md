@@ -1,7 +1,8 @@
 # Strings, Structs, and Gotcha's
 ## 甚麼是 string ?
 ![](https://camo.githubusercontent.com/c0e91fa1595480f4e1ba8d05d56dcb42bef05f685d83dfed7d6511a358136302/68747470733a2f2f692e696d6775722e636f6d2f43677378795a622e706e67)
-在C語言中，由於歷史原因，我們使用以 [Null結尾](https://en.wikipedia.org/wiki/Null-terminated_string)的字符串而不是以[Length Prefixed](https://en.wikipedia.org/wiki/String_(computer_science)#Length-prefixed) 的字符串。對於您的日常編程來說，這意味著您需要記住null字符!在C語言中，字符串被定義為一串字節，直到你達到'\0'或Null字節。
+在C語言中，由於歷史原因，我們使用以 [Null結尾](https://en.wikipedia.org/wiki/Null-terminated_string)的字符串而不是以[Length Prefixed](https://en.wikipedia.org/wiki/String_(computer_science)#Length-prefixed) 的字符串。對於您的日常編程來說，這意味著您需要記住 null 字符!在 C 語言中，字符串被定義為一串字節，直到你達到'\0'或 
+ Null字節。
 ## Two places for strings
 當你定義一個常量字符串 (即`char* str = "constant"`形式的字符串)時，該字符串存儲在**read-only**的數據段或代碼段中，這意味著任何修改字符串的嘗試都會導致段錯誤。
 
