@@ -195,7 +195,7 @@ for (; i++ < 5;) { // i=1,2,3,4,5
 }
 ```
 # 其他問題
-## C預處理器 macros和優先級
+## C預處理器 macros 和優先級
 預處理是在程序實際編譯之前執行的操作。它只不過是文本替換，就是複製貼上。考慮以下代碼。
 ```cpp
 #define BADD(x,y) x+y
@@ -205,7 +205,7 @@ char buffer[BADD(5,5)*2];
 ```cpp
 char buffer[5+5*2];
 ```
-注意，buffer佔用15字節而不是20字節，因為乘法的優先級高於加法。要防止這種行為，請確保將所有macro變量以及整個macro表達式都用括號括起來。
+注意，buffer佔用 15 字節而不是 20 字節，因為乘法的優先級高於加法。要防止這種行為，請確保將所有macro變量以及整個 macro 表達式都用括號括起來。
 ```cpp
 #define ADD(x,y) ((x)+(y))
 ```
@@ -215,7 +215,7 @@ char buffer[5+5*2];
 int x = 4;
 if (min(x++, 100)) printf("%d is six", x);
 ```
-條件表達式有效地擴展為x++ < 100 ?X ++: 100，結果X被加了兩次。在使用標準C macros時，沒有好的方法可以防止這些副作用。但是GNU C提供了一些變通方法(僅在使用GCC時有效)。
+條件表達式有效地擴展為`x++ < 100 ?X ++: 100`，結果X被加了兩次。在使用標準 C macros 時，沒有好的方法可以防止這些副作用。但是 [GNU C](https://gcc.gnu.org/onlinedocs/gcc/Statement-Exprs.html) 提供了一些變通方法(僅在使用 GCC 時有效)。
 
 ## **`sizeof(type[]) vs sizeof(type *)`**
 ```cpp
@@ -223,7 +223,7 @@ if (min(x++, 100)) printf("%d is six", x);
 int fixed_length_array[10]; // ARRAY_LENGTH(fixed_length_array) = 10
 int *dynamic_array = malloc(10); // ARRAY_LENGTH(dynamic_array) = 2 or 1
 ```
-如果有一個聲明的數組變量，如fixed_length_array, sizeof操作符會生成陣列佔用的字節數，並用這個大小除以第一個元素的大小，就會得到陣列中的元素數量。不幸的是，指標的大小總是相同的(8或4字節)，不管它指向的陣列的大小或類型是什麼。只有編譯時聲明的陣列變量(和C99變長數組)才會通過sizeof公開真正的陣列大小。
+如果有一個聲明的數組變量，如 `fixed_length_array`, `sizeof`操作符會生成陣列佔用的字節數，並用這個大小除以第一個元素的大小，就會得到陣列中的元素數量。不幸的是，指標的大小總是相同的(8或4字節)，不管它指向的陣列的大小或類型是什麼。只有編譯時聲明的陣列變量(和 [ C99 variable-length arrays](https://gcc.gnu.org/onlinedocs/gcc/Variable-Length.html))才會通過 `sizeof `公開真正的陣列大小。
 ## `sizeof`and Side-Effects
 ```cpp
 int a = 0;
@@ -234,4 +234,4 @@ printf("size: %lu, a: %d", size, a);
 ```cpp
 size: 4, a: 0
 ```
-在大多數情況下，傳遞給sizeof的表達式實際上不會在運行時計算，因為表達式的類型(即大小)可以在編譯時計算。儘管C99變長陣列也有例外，因為它們的大小是在運行時確定的。
+在大多數情況下，傳遞給 sizeof 的表達式實際上不會在運行時計算，因為表達式的類型(即大小)可以在編譯時計算。儘管 C99 變長陣列也有例外，因為它們的大小是在運行時確定的。
