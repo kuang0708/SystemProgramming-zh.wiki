@@ -196,7 +196,7 @@ for (; i++ < 5;) { // i=1,2,3,4,5
 ```
 # 其他問題
 ## C預處理器 macros 和優先級
-預處理是在程序實際編譯之前執行的操作。它只不過是文本替換，就是複製貼上。考慮以下代碼。
+預處理是在程序實際編譯**之前**執行的操作。它只不過是文本替換，就是複製貼上。考慮以下代碼。
 ```cpp
 #define BADD(x,y) x+y
 char buffer[BADD(5,5)*2];
@@ -215,7 +215,7 @@ char buffer[5+5*2];
 int x = 4;
 if (min(x++, 100)) printf("%d is six", x);
 ```
-條件表達式有效地擴展為`x++ < 100 ?X ++: 100`，結果X被加了兩次。在使用標準 C macros 時，沒有好的方法可以防止這些副作用。但是 [GNU C](https://gcc.gnu.org/onlinedocs/gcc/Statement-Exprs.html) 提供了一些變通方法(僅在使用 GCC 時有效)。
+條件表達式有效地擴展為`x++ < 100 ?X ++: 100`，結果 `x` 被加了兩次。在使用標準 C macros 時，沒有好的方法可以防止這些副作用。但是 [GNU C](https://gcc.gnu.org/onlinedocs/gcc/Statement-Exprs.html) 提供了一些變通方法(僅在使用 GCC 時有效)。
 
 ## **`sizeof(type[]) vs sizeof(type *)`**
 ```cpp
