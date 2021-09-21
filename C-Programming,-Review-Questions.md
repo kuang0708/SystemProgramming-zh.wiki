@@ -1,12 +1,12 @@
 # 主題
-* C字符串表示形式
-* C字符串作為指標
+*C 字符串表示形式
+*C 字符串作為指標
 * Char p[]vs Char * p
-* 簡單的C字符串函數(strcmp, strcat, strcpy)
+* 簡單的 C 字符串函數(strcmp, strcat, strcpy)
 * 運算符字符
 * Sizeof x vs x*
-* Heap記憶體中
-* 調用Heap分配
+* Heap 記憶體中
+* 調用Heap 分配
 * 順從的指標
 * 取址運算符
 * 指標的算術
@@ -19,7 +19,7 @@
 * 靜態記憶體
 * fileio POSIX vs. C library
 * C io fprintf和printf
-* POSIX文件IO(讀，寫，打開)
+* POSIX文件IO (讀，寫，打開)
 * Buffering 的標準輸出
 # 問題/練習
 * 下面打印出來的是什麼
@@ -37,7 +37,7 @@
     char str1[] = "another";
     char *str2 = "another one";
 
-* 在C語言中，甚麼是string?
+* 在 C 語言中，甚麼是 string?
 * 編寫一個簡單的`my_strcmp`。那麼`my_strcat`, `my_strcpy`，或者`my_strdup`呢?好處:編寫函數時只遍歷字符串一次。
 * 以下內容通常應該回傳什麼?
 > 
@@ -69,8 +69,8 @@
         return output;
     }
 
-* 編寫一個函數，它接受一個字符串並打開該文件，每次打印40字節的文件，但每次打印都會反轉字符串(嘗試使用POSIX API)。
-* POSIX文件描述符模型和C的FILE*之間有什麼區別(即使用了什麼函數調用，哪些是緩衝的)?POSIX是否在內部使用C的`FILE*`，反之亦然?
+* 編寫一個函數，它接受一個字符串並打開該文件，每次打印 40 字節的文件，但每次打印都會反轉字符串(嘗試使用POSIX API)。
+* POSIX 文件描述符模型和 C 的 FILE* 之間有什麼區別(即使用了什麼函數調用，哪些是緩衝的)?POSIX是否在內部使用 C 的`FILE*`，反之亦然?
 
 
  [Back: C Programming, Part 5: Debugging](https://github.com/kuang0708/SystemProgramming-zh/wiki/C-Programming,-Part-5:-Debugging)
