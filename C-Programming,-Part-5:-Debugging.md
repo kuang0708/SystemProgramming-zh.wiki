@@ -85,7 +85,7 @@ int main(void)
 ==29515==    at 0x400544: dummy_function (in /home/rafi/projects/exocpp/a)
 ==29515==    by 0x40055A: main (in /home/rafi/projects/exocpp/a)
 ==29515==  Address 0x5203068 is 0 bytes after a block of size 40 alloc'd
-==29515==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-                linux.so)
+==29515==    at 0x4C2DB8F: malloc (in /usr/lib/valgrind/vgpreload_memcheck-amd64-linux.so)
 ==29515==    by 0x400537: dummy_function (in /home/rafi/projects/exocpp/a)
 ==29515==    by 0x40055A: main (in /home/rafi/projects/exocpp/a)
 ==29515== 
