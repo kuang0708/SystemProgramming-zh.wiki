@@ -113,7 +113,7 @@ Valgrind 是一個非常有效的在運行時檢查錯誤的工具。在這種�
 ## Tsan
 ThreadSanitizer 是谷歌的一個工具，內置在 clang(和gcc) 中，用於幫助您檢測代碼中的競爭條件。有關該工具的更多信息，請參見 Github wiki。
 
-注意，使用tsan運行會降低代碼的速度。
+注意，使用 tsan 運行會降低代碼的速度。
 ```cpp
 #include <pthread.h>
 #include <stdio.h>
@@ -131,7 +131,7 @@ int main() {
     Global = 100;
     pthread_join(t[0], NULL);
 }
-// 使用gcc -fsanitize=thread -pie -fPIC -ltsan -g simple_race.c編譯
+// 使用 gcc -fsanitize=thread -pie -fPIC -ltsan -g simple_race.c 編譯
 ```
 我們可以看到，在 Global 變量上有一個競爭條件。主線程和用 pthread_create 創建的線程都會同時嘗試更改這個值。但是，ThreadSanitizer 能抓得到嗎?
 ```cpp
@@ -158,7 +158,7 @@ ThreadSanitizer: reported 1 warnings
 介紹:[http://www.cs.cmu.edu/~gilpin/tutorial/](http://www.cs.cmu.edu/~gilpin/tutorial/)
 
 **以編程方式設置斷點**
-在用GDB調試複雜的C程序時，一個非常有用的技巧是在源代碼中設置斷點
+在用 GDB 調試複雜的 C 程序時，一個非常有用的技巧是在源代碼中設置斷點
 ```cpp
 int main() {
     int val = 1;
