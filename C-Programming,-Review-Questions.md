@@ -1,6 +1,6 @@
 # 主題
-*C 字符串表示形式
-*C 字符串作為指標
+* C 字符串表示形式
+* C 字符串作為指標
 * Char p[]vs Char * p
 * 簡單的 C 字符串函數(strcmp, strcat, strcpy)
 * 運算符字符
