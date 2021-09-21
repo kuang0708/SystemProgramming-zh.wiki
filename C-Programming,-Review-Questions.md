@@ -71,4 +71,5 @@
 
 * 編寫一個函數，它接受一個字符串並打開該文件，每次打印40字節的文件，但每次打印都會反轉字符串(嘗試使用POSIX API)。
 * POSIX文件描述符模型和C的FILE*之間有什麼區別(即使用了什麼函數調用，哪些是緩衝的)?POSIX是否在內部使用C的`FILE*`，反之亦然?
-                        Back: C Programming, Part 5: Debugging
+
+                        [Back: C Programming, Part 5: Debugging](https://github.com/kuang0708/SystemProgramming-zh/wiki/C-Programming,-Part-5:-Debugging)
