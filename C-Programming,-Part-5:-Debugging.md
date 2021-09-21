@@ -23,9 +23,9 @@ void selection_sort(int *a, long len){
 ```
 很多人都可以看到代碼中的 bug ，但是可以幫助將上面的方法重構為
 ```cpp
-    long max_index(int *a, long start, long end);
-    void swap(int *a, long idx1, long idx2);
-    void selection_sort(int *a, long len);
+long max_index(int *a, long start, long end);
+void swap(int *a, long idx1, long idx2);
+void selection_sort(int *a, long len);
 ```
 誤差只存在於一個函數中。
 
