@@ -1,12 +1,24 @@
 Welcome to the SystemProgramming-zh wiki!
+
 # Foreword 
+本文件為 Lawrence Angrave 教授在伊利諾大學厄巴納-香檳分校開設 "[Intro to System Programming (CS241)](http://cs241.cs.illinois.edu/coursebook/index.html)" 課程時所使用的教材。
+該教材從簡單的 C 語言基礎、Process 觀念、同步問題...一路介紹到網路程式與檔案系統，是一個值得花費時間閱讀的好教材。
+為了讓更多人能夠輕鬆的學習 System Programming，所以我們開始了教材的翻譯計畫，歡迎有志之士參與文件的翻譯工作。
+## 翻譯工作
+### stage 1
+- [ ] 完成所有文件的初步翻譯。
+### stage 2
+- [ ] 修整文件的用詞，例如: `操作系統`應翻為`檔案系統`、`字符串`應翻為`字串`。
+- [ ] 修正一些翻譯過程中造成的 Markdown 跑版。 
+## 翻譯示範
+標題: 緩衝區溢出的一個例子是什麼?
+著名的例子:Heart Bleed(對大小不足的緩衝區執行memcpy)。簡單的例子:在確定所需記憶體的大小時，實現一個strcpy，而忘記給strlen加1。
 
-Welcome to Angrave's crowd-sourced System Programming wiki-book!
-This wiki was actively built and maintained 2014-2018 by students and faculty from the University of Illinois. It was a crowd-source authoring experiment by Lawrence Angrave from CS @ Illinois and represents Angrave's CS241 "Intro to System Programming" course content from that time. This wiki will always be available to everyone to learn more about system programming. Please let me know (angrave @ illinois) if you find it helpful!
+應修正為:
 
- University of Illinois students should use the CS241-specific coursebook -
+標題: 緩衝區溢出的實際案例
+著名的例子可以參考: Heart Bleed (對大小不足的緩衝區執行 memcpy)。簡單的例子: 在確定所需的記憶體大小後，使用了 strcpy，卻忘記給 strlen 加上 1。
 
-http://cs241.cs.illinois.edu/coursebook/index.html
 
 # Contents
 
