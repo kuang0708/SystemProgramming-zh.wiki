@@ -116,12 +116,12 @@ void free() {/* 不做任何事 */}
 假設我們當前的堆大小是 64K，儘管不是所有的堆都在使用，因為程序已經釋放了一些之前的 malloc'd內存:
 <table>
   <tr>
-    <td>16KB free</td>
-    <td>10KB allocated</td>
-    <td>1KB free</td>
-    <td>1KB allocated</td>
-    <td>30KB free</td>
-    <td>4KB allocated</td>
-    <td>2KB free</td>
+    <td>16KB 可使用</td>
+    <td>10KB 已被分配</td>
+    <td>1KB 可使用</td>
+    <td>1KB 已被分配</td>
+    <td>30KB 可使用</td>
+    <td>4KB 已被分配</td>
+    <td>`2KB here!`</td>
   </tr>
-  <tr>
+最差擬合策略找到足夠大的最大孔（因此將 30KB 孔分成兩個）：
