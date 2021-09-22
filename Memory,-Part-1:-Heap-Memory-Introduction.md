@@ -115,4 +115,4 @@ void free() {/* 不做任何事 */}
 
 假設我們當前的堆大小是64K，儘管不是所有的堆都在使用，因為程序已經釋放了一些之前的malloc'd內存:
 
-|16KB free|10KB allocated|1KB free|1KB allocated|30KB free|4KB allocated|2KB free
+16KB free|10KB allocated|1KB free|1KB allocated|30KB free|4KB allocated|2KB free
