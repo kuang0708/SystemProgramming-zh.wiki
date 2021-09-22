@@ -34,7 +34,7 @@ if (child > 0) { /* 我是父母 - 等待孩子完成 */
 #define __WSTOPSIG(status) __WEXITSTATUS(status)
 
 /* 如果 STATUS 指示正常終止，則非零 */
-
+```
 #define __WIFEXITED(status) (__WTERMSIG(status) == 0)
 kernel 有一種內部方式來跟踪信號、退出或停止。該 API 是抽象的，以便內核開發人員可以隨意更改。
 ## 小心點
