@@ -122,6 +122,30 @@ void free() {/* 不做任何事 */}
     <td>1KB 已被分配</td>
     <td>30KB 可使用</td>
     <td>4KB 已被分配</td>
-    <td>`2KB here!`</td>
+    <td>**2KB here!**</td>
   </tr>
 最差擬合策略找到足夠大的最大孔（因此將 30KB 孔分成兩個）：
+<table>
+  <tr>
+    <td>16KB 可使用</td>
+    <td>10KB 已被分配</td>
+    <td>1KB 可使用</td>
+    <td>1KB 已被分配</td>
+    <td>**2KB here!**</td>
+    <td>28KB 可使用</td>
+    <td>4KB 已被分配!</td>
+    <td>2KB 可使用</td>
+  </tr>
+第一個適合的策略找到第一個足夠大的可用孔（將 16KB 孔分成兩個）：
+<table>
+  <tr>
+    <td>**2KB here!**</td>
+    <td>14KB 可使用</td>
+    <td>10KB 已被分配</td>
+    <td>1KB 可使用</td>
+    <td>1KB 已被分配</td>
+    <td>30KB 可使用</td>
+    <td>4KB 已被分配!</td>
+    <td>2KB 可使用</td>
+  </tr>
+## 什麼是外部碎片化？
