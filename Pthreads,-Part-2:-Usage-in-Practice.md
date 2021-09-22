@@ -123,7 +123,7 @@ struct T {
 struct T *info = calloc(10 , sizeof(struct T)); // reserve enough bytes for ten T structures
 ```
 並將每個陣列元素傳遞給每個線程 -
-```cpp
+```
 pthread_create(&info[i].id, NULL, func, &info[i]);
 ```
 ## 為什麼有些功能，例如asctime、getenv、strtok、strerror 不是線程安全的？
@@ -137,7 +137,7 @@ char *to_message(int num) {
 }
 ```
 在上面的代碼中，結果 buffer 存儲在全局記憶體中。這很好——我們不想回傳一個指向 stack 上無效地址的指標，但是整個內存中只有一個結果緩衝區。如果兩個線程同時使用它，那麼其中一個會破壞另一個:
-
+<br>
 <table> 
 <tr> 
 <th>時間</th>
@@ -157,7 +157,7 @@ char *to_message(int num) {
 <td>to_m(99)</td>
 <td>現在兩個線程都將看到存儲在結果 buffer 中的“未知”</td>
 </tr>
-
+<br>
 ## 什麼是條件變量、信號量、互斥量？
 這些是用於防止競爭條件並確保在同一程序中運行的線程之間正確同步的同步鎖。此外，這些鎖在概念上與kernel 內部使用的原語相同。
 ## 使用線程比 forking 進程有什麼優勢嗎？
@@ -207,7 +207,7 @@ int main() {
 8970:Main thread finished
 8973:Main thread finished
 ```
-N 實踐中，在 forking 之前創建線程可能會導致意外錯誤，因為(如上所示)在 forking 時其他線程會立即終止。另一個線程可能只是鎖定了一個互斥對象(例如呼叫 malloc )，並且再也不會解鎖它。高級用戶可能會發現`pthread_atfork`很有用，但是我們建議您通常盡量避免在 forking 之前創建線程，除非您完全理解這種方法的局限性和困難。
+在實踐中，在 forking 之前創建線程可能會導致意外錯誤，因為(如上所示)在 forking 時其他線程會立即終止。另一個線程可能只是鎖定了一個互斥對象(例如呼叫 malloc )，並且再也不會解鎖它。高級用戶可能會發現`pthread_atfork`很有用，但是我們建議您通常盡量避免在 forking 之前創建線程，除非您完全理解這種方法的局限性和困難。
 
 ## 是否有其他原因 `fork `可能比創建線程更可取。
 創建單獨的進程很有用
