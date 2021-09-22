@@ -6,6 +6,7 @@
 4. 你的內核執行 `init` 來 bootstra[ bootstrap](https://en.wikipedia.org/wiki/Bootstrapping)p自己
 5. Kernels 執行啟動腳本
 6. Kernels 執行用戶域腳本，然後您就可以使用您的計算機了!
+
 您不需要知道引導過程的細節，但它確實存在。當您在用戶空間執行時，Kernels 提供了一些程序不必擔心的重要操作。
 * 進程和線程調度;此外，處理同步原語
 * 提供像 `write `或 `read `這樣的系統調用
@@ -30,7 +31,7 @@ Kernels 在 Kernels 模式下處理所有這些東西。Kernels 模式給你帶�
 $ echo $PATH
 /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games
 ```
-因此，當shell執行`ls`時，它會遍歷所有這些目錄，找到`/bin/ls`並執行它。
+因此，當 shell 執行`ls`時，它會遍歷所有這些目錄，找到`/bin/ls`並執行它。
 ```
 $ ls
 ...
