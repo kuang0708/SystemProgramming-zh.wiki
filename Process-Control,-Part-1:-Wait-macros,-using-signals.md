@@ -43,6 +43,11 @@ kernel 有一種內部方式來跟踪信號、退出或停止。該 API 是抽�
 ## 甚麼是信號?
 信號是 kernel 提供給我們的一種構造。它允許一個進程異步地向另一個進程發送信號(比如消息)。如果這個過程想要接收信號，它可以，然後，對於大多數信號，它可以決定如何處理這個信號。這裡有一個簡短的(不全面的)信號列表。
 
+| First Header  | Second Header |
+| ------------- | ------------- |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
+
 |  Name   | Default Action                       |  通常的用例                       |
 |:--------|:-------------------------------------|:---------------------------------|
 | SIGINT  | Terminate Process (Can be caught)    | Tell the process to stop nicely  |
