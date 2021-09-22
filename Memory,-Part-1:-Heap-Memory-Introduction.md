@@ -114,6 +114,14 @@ void free() {/* 不做任何事 */}
 在程序執行期間，記憶體被分配和回收(釋放)，因此堆記憶體中會有間隙(洞)，可以在將來的記憶體請求中重用。記憶體分配器需要跟踪堆的哪些部分當前被分配，哪些部分是可用的。
 
 假設我們當前的堆大小是 64K，儘管不是所有的堆都在使用，因為程序已經釋放了一些之前的 malloc'd內存:
-
-16KB free|10KB allocated|1KB free|1KB allocated|30KB free|4KB allocated|2KB free
-         |              |||||
+<table>
+  <tr>
+    <td>16KB free</td>
+    <td>10KB allocated</td>
+    <td>1KB free</td>
+    <td>1KB allocated</td>
+    <td>30KB free</td>
+    <td>4KB allocated</td>
+    <td>2KB free</td>
+  </tr>
+  <tr>
