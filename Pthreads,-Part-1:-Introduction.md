@@ -46,6 +46,7 @@ int main() {
     pthread_create(&id, NULL, busy, "Hi");
     while (1) {} // 永遠循環
 }
+```
 如果我們想等待我們的線程完成使用`pthread_join`
 ```cpp
 void *result;
