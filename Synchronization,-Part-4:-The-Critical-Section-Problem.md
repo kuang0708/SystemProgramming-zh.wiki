@@ -153,3 +153,125 @@ while(你的 flag 已經提高了) :
 
 考慮以下代碼，
 ```cpp
+while(flag2 ) { /* 繁忙的循環 - 再繞一圈 */
+```
+高效的編譯器會推斷`flag2`變量在循環中從未改變，因此可以將測試優化為`while(true)`使用`volatile`在某種程度上可以防止編譯器的這種優化。
+
+獨立指令可以由優化編譯器重新排序，也可以在運行時由 CPU 無序執行優化重新排序。這些複雜的優化，如果代碼需要修改和檢查變量和一個精確的順序。
+
+一個相關的挑戰是 CPU 核心包含一個數據緩存來存儲最近讀過或修改過的主內存值。修改後的值不能立即寫入主存或從內存中重新讀取。因此，數據更改，比如上面例子中的標誌和 turn 變量的狀態，可能不會在兩個 CPU 代碼之間共享。
+
+但結局是圓滿的。幸運的是，現代硬件使用“內存柵欄”(也稱為內存屏障) CPU 指令來解決這些問題，以確保主內存和 CPU 的緩存處於合理和一致的狀態。更高級別的同步原語，如`pthread_mutex_lock`，將調用這些 CPU 指令作為其實現的一部分。因此，在實踐中，用互斥鎖和解鎖調用包圍臨界區就足以忽略這些低級問題。
+
+高級進一步閱讀:我們推薦下面的網頁文章，討論在 x86 進程上實現 Peterson 的算法，以及關於內存屏障的linux 文檔。
+
+[http://bartoszmilewski.com/2008/11/05/who-ordered-memory-fences-on-an-x86/](https://bartoszmilewski.com/2008/11/05/who-ordered-memory-fences-on-an-x86/)
+
+[https://elixir.bootlin.com/linux/latest/source/Documentation/memory-barriers.txt](https://elixir.bootlin.com/linux/latest/source/Documentation/memory-barriers.txt)
+
+# 硬件解決方案
+## 您將如何在硬件中實現臨界區問題？
+```
+disable_interrupts
+// 臨界區代碼
+enable_interrupts
+```
+如果中斷被禁用，那麼當前線程就不能被中斷!即 CPU 指令的關鍵部分將完成。
+
+然而，今天的大多數係統都有一個以上的 CPU 核心，禁用中斷是一個特權指令——所以上面的技術很少是合適的。
+
+相反，假設 CPU 為我們提供了一個特殊的原子指令`__exch`，它在兩個內存位置交換值。我們可以通過使用下面的偽代碼實現互斥鎖來支持臨界區。
+
+```cpp
+my_mutex_init(int* m)  { *m= 0; }
+
+my_mutex_lock(int* m) {
+  for(int q = 1; q ; ) {  __exch(&m , &q); }
+} // 當它返回時，可以安全地進入您的臨界區
+
+// 關鍵部分完成後，調用解鎖...
+my_mutex_unlock(int* m)  { *m= 0; }
+```
+交換指令必須是原子的，也就是說，它表現為單個不可中斷和不可分割的指令。例如，如果兩個線程同時調用`my_mutex_lock`(然後是__exch)，那麼一個線程將收到一個值為 0 的值，而另一個線程將鬆開並獲得更新的值1(因此將繼續輪詢)。
+
+## 我們如何在真實硬件上真正實現臨界區問題？ （進階主題）
+這裡詳細介紹了使用 C11 原子的完整解決方案（這是一個自旋鎖互斥鎖，[futex ](https://locklessinc.com/articles/mutex_cv_futex/)實現可以在網上找到）。
+```cpp
+typedef struct mutex_{
+    atomic_int_least8_t lock;
+    pthread_t owner;
+} mutex;
+
+#define UNLOCKED 0
+#define LOCKED 1
+#define UNASSIGNED_OWNER 0
+
+int mutex_init(mutex* mtx){
+    if(!mtx){
+        return 0;
+    }
+    atomic_init(&mtx->lock, UNLOCKED); // 不是線程安全的，用戶必須注意這一點
+    mtx->owner = UNASSIGNED_OWNER;
+    return 1;
+}
+```
+這是初始化代碼，這裡沒什麼特別的。我們將互斥鎖的狀態設置為已解鎖，並將所有者設置為已鎖定。
+```cpp
+int mutex_lock(mutex* mtx){
+    int_least8_t zero = UNLOCKED;
+    while(!atomic_compare_exchange_weak_explicit
+            (&mtx->lock, 
+             &zero, 
+             LOCKED,
+             memory_order_acq_rel,
+             memory_order_relaxed)){
+        zero = UNLOCKED;
+        sched_yield(); //使用系統調用提高調度速度
+    }
+    //我們現在有鎖了！！！
+    mtx->owner = pthread_self();
+    return 1;
+}
+```
+呵!這段代碼是做什麼的?首先，它初始化一個變量，我們將它保持為未鎖定狀態。 [Atomic Compare and Exchange](https://en.wikipedia.org/wiki/Compare-and-swap)是大多數現代架構都支持的指令(在 x86 上是` lock cmpxchg`)。此操作的虛擬碼如下所示
+```cpp
+int atomic_compare_exchange_pseudo(int* addr1, int* addr2, int val){
+    if(*addr1 == *addr2){
+        *addr1 = val;
+        return 1;
+    }else{
+        *addr2 = *addr1;
+        return 0;
+    }
+}
+```
+但它是在一個不可中斷的操作中完成的。弱的部分是什麼意思?原子指令也容易出現錯誤，這意味著這些原子函數有兩個版本，強部分和弱部分，強保證成功或失敗，而弱可能失敗。我們使用 weak 是因為 weak 更快，而且處於循環中!這意味著，即使它更頻繁地失敗，我們也可以接受，因為無論如何，我們都會繼續旋轉。
+
+內存訂單是怎麼回事?我們之前還在說記憶圍欄呢，這就是!我們不會詳細說明，因為這超出了本課程的範圍，但不在[本文](https://gcc.gnu.org/wiki/Atomic/GCCMM/AtomicSync)的範圍內。
+
+在 while 迴圈中，我們沒有抓住鎖!我們把 0 重置為解鎖狀態，然後睡一會兒。當我們醒來的時候，我們再試著去搶鎖。一旦我們成功交換，我們就進入了臨界區!我們將互斥鎖的所有者設置為 unlock 方法的當前線程，並返回 successful。
+
+這如何保證互斥，當使用原子時，我們不完全確定!但是在這個簡單的示例中，我們可以這樣做，因為能夠成功地期望鎖為 UNLOCKED(0) 並將其交換為 LOCKED(1) 狀態的線程被認為是贏家。我們如何實現解鎖?
+
+```cpp
+int mutex_unlock(mutex* mtx){
+    if(unlikely(pthread_self() != mtx->owner)){
+        return 0; //如果您不是所有者，則無法解鎖互斥鎖
+    }
+    int_least8_t one = 1;
+    mtx->owner = UNASSIGNED_OWNER;
+    //臨界區在此原子之後結束
+    //這也可能會失敗，但這比較好
+    if(!atomic_compare_exchange_strong_explicit(
+                &mtx->lock, 
+                &one, 
+                UNLOCKED,
+                memory_order_acq_rel,
+                memory_order_relaxed)){
+        //互斥鎖從一開始就沒有被鎖定
+        return 0;
+    }
+    return 1;
+}
+```
+為了滿足 api，你不能解鎖互斥鎖，除非你是它的擁有者。然後取消對互斥鎖所有者的賦值，因為臨界段在原子段之後結束。我們想要一個強大的交換，因為我們不想阻塞(pthread_mutex_unlock 不會阻塞)。我們期望互斥鎖被鎖定，並將其交換為解鎖。如果交換成功，則解鎖互斥鎖。如果交換不是，那就意味著互斥鎖是未鎖定的，我們嘗試將它從未鎖定切換到未鎖定，保持 unlock 的非阻塞狀態。
