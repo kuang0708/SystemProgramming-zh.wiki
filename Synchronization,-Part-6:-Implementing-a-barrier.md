@@ -78,7 +78,7 @@ int main() {
     pthread_mutex_init(&m, NULL);
     pthread_cond_init(&cv, NULL);
 ```
-我們將使用互斥鎖來確保一次只`保留`一個線程修改。最後到達的線程需要喚醒所有休眠的線程 - 所以我們將使用 `pthread_cond_broadcast(&cv)` 而不是 `pthread_cond_signal`
+我們將使用互斥鎖來確保一次只`remain`一個線程修改。最後到達的線程需要喚醒所有休眠的線程 - 所以我們將使用 `pthread_cond_broadcast(&cv)` 而不是 `pthread_cond_signal`
 
 ```cpp
 pthread_mutex_lock(&m);
