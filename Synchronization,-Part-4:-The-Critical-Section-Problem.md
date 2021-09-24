@@ -93,3 +93,63 @@ turn = yourid
 
 假設第一個線程運行這段代碼兩次(因此 turn 標誌現在指向第二個線程)。當第一個線程仍然在 Critical Section 內時，第二個線程到達。第二個線程可以立即繼續進入臨界區!
 
+時間 | 次數 | 線程 #1 | 線程 #2
+-----|------|-----------|----------
+1| 2 | 提升我的 flag | 
+2| 2 | 如果我的 flag 提升了, 等待直到換我 | 提升我的 flag  
+3| 2 | // 做一些關鍵的部分 | 如果我的 flag 提升了, 等待直到換我(對!) 
+4| 2 | // 做一些關鍵的部分 | // 做一些關鍵的部分 - OOPS 
+
+# 工作解決方案
+## 彼得森的解決方案是什麼？
+彼得森於 1981 年在一篇 2 頁的論文中發表了他的新穎且非常簡單的解決方案。 下面顯示了他的算法的一個版本，它使用了共享變量 `turn `：
+```
+\\ 候選方案 #5
+提高我的 flag
+turn = your_id
+等待直到你的 flag 提高且換你 your_id 的時候
+// 做一些關鍵的部分
+降低我的 flag
+```
+等效的虛擬碼 C 版本如下。
+```cpp
+\\ Candidate #5
+bool flag1, flag2  //最初都是假的
+int flag = 1
+
+thread1:                          thread2:
+  flag1 = true                      flag2 = true
+  turn = 2                          turn = 1
+  while(flag2 && turn == 2) {}      while(flag1 && turn == 1) {}
+  Critical Section                  Critical Section
+  flag1 = false                     flag2 = false
+```
+該解決方案滿足互斥、有界等待和進度。如果線程#2已經將turn設置為 1，並且當前處於臨界區。線程 #1 到達後，將回合設置回 2，現在等待線程 2 降低標誌。
+
+在Wikipedia上討論了 Peterson's  實現的類似 C 語言版本[這裡](https://en.wikipedia.org/wiki/Peterson%27s_algorithm#The_algorithm)
+
+鏈接到 Peterson 的原始文章 pdf：[G. L. Peterson: "Myths About the Mutual Exclusion Problem", Information Processing Letters 12(3) 1981, 115–116](https://dl.acm.org/doi/10.1145/945526.945527)
+## Peterson 的解決方案是第一個解決方案嗎？
+不，Dekkers 算法 (1962) 是第一個可證明正確的解決方案。該算法的一個版本如下。
+```
+提高我的 flag
+while(你的 flag 已經提高了) :
+   如果是輪到你贏 :
+     降低我的 flag
+     等待直到我的時候
+     提高我的 flag
+// 關鍵部分的東西
+輪到你贏
+降低我的 flag
+```
+請注意，無論循環是迭代 0 、一次還是多次，進程的標誌都在臨界段期間被觸發。此外，該標誌可以解釋為進入臨界區的直接意圖。只有當另一個進程也觸發了這個標誌時，一個進程才會延遲，降低他們的意圖標誌並等待。
+## 我可以在 C 或編譯器中實現 Peterson 的（或 Dekkers）演算法嗎？
+是的，即使在今天，只要稍微搜索一下，就可以找到它用於特定的簡單移動處理器的生產: Peterson 的算法被用於實現 Tegra 移動處理器(Nvidia 的一個系統級ARM進程和 GPU 核心)的底層 Linux 內核鎖。
+[https://android.googlesource.com/kernel/tegra.git/+/android-tegra-3.10/arch/arm/mach-tegra/sleep.S#58](https://android.googlesource.com/kernel/tegra.git/+/android-tegra-3.10/arch/arm/mach-tegra/sleep.S#58)
+
+但是，通常情況下，如果另一個內核更新了共享變量，CPU 和 C 編譯器可以重新排序 CPU 指令，或者使用特定於 CPU 內核的本地緩存值。因此，對於大多數平台來說，C 實現的簡單偽代碼太幼稚了。你現在可以停止閱讀了。
+
+哦……你決定繼續閱讀。哦，龍來了!別說我們沒警告過你。考慮到這個高級和粗糙的話題，但(劇透警告)一個幸福的結局。
+
+考慮以下代碼，
+```cpp
