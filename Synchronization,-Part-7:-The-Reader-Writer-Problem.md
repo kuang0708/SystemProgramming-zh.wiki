@@ -48,7 +48,7 @@ write() {
 ## 嘗試 #3
 請記住`pthread_cond_wait`執行三個操作。首先，它原子地解鎖互斥鎖，然後進入休眠狀態(直到它被`pthread_cond_signal`或`pthread_cond_broadcast`喚醒)。第三，被喚醒的線程必須在返回之前重新獲得互斥鎖。因此，實際上只有一個線程可以在 lock 和 unlock() 方法定義的臨界區中運行。
 
-下面的實現 #3 確保如果有任何寫入器在寫入，則讀取器將進入cond_wait。
+下面的實現 #3 確保如果有任何寫入器在寫入，則讀取器將進入 cond_wait。
 ```cpp
 read() {
     lock(&m)
