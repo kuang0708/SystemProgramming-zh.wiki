@@ -27,7 +27,7 @@
 
 ## 我構建了一個簡單的 TCP 客戶端或服務器，但我的進程有時會退出！為什麼？
 
-如果你的進程寫入一個套接字，而這個套接字已經被 TCP 連接的另一端關閉了，那麼你的進程將會收到一個SIGPIPE 信號。在前面關於管道的討論中，您可能還記得默認操作是關閉進程。解決方法是忽略 SIGPIPE 信號或實現您自己的信號處理程序
+如果你的進程寫入一個套接字，而這個套接字已經被 TCP 連接的另一端關閉了，那麼你的進程將會收到一個 SIGPIPE 信號。在前面關於管道的討論中，您可能還記得默認操作是關閉進程。解決方法是忽略 SIGPIPE 信號或實現您自己的信號處理程序
 
 ```cpp
 void handle_sigpipe(int signal) {
@@ -41,7 +41,7 @@ void handle_sigpipe(int signal) {
 signal(SIGPIPE,handle_sigpipe)
 ```
 ## 誰連接到我的服務器？
-通過傳遞sockaddr結構體，`accept`系統調用可以選擇性地提供關於遠程客戶機的信息。不同的協議有不同的 `struct sockaddr` 變體，它們的大小不同。最簡單的結構是`sockaddr_storage`，它足夠大，可以表示所有可能的 sockaddr 類型。注意，C 沒有任何繼承模型。因此，我們需要顯式地將結構體強制轉換為'基類型'結構體 sockaddr。
+通過傳遞 sockaddr 結構體，`accept`系統調用可以選擇性地提供關於遠程客戶機的信息。不同的協議有不同的 `struct sockaddr` 變體，它們的大小不同。最簡單的結構是`sockaddr_storage`，它足夠大，可以表示所有可能的 sockaddr 類型。注意，C 沒有任何繼承模型。因此，我們需要顯式地將結構體強制轉換為'基類型'結構體 sockaddr。
 
 ```cpp
     struct sockaddr_storage clientaddr;
@@ -51,7 +51,7 @@ signal(SIGPIPE,handle_sigpipe)
              &clientaddrsize);
 ```
 
-我們已經看到了`getaddrinfo`，它可以構建 addrinfo 條目的鍊錶(每個鍊錶都可以包含套接字配置數據)。如果我們想將套接字數據轉換為IP和端口地址，該怎麼辦?輸入`getnameinfo`，它可用於將本地或遠程套接字信息轉換為域名或數字IP。類似地，端口號可以表示為服務名(例如:"http"端口80)。在下面的示例中，我們請求客戶端 IP 位址和端口號的數字版本。
+我們已經看到了`getaddrinfo`，它可以構建 addrinfo 條目的鍊錶(每個鍊錶都可以包含套接字配置數據)。如果我們想將套接字數據轉換為 IP 和端口地址，該怎麼辦?輸入`getnameinfo`，它可用於將本地或遠程套接字信息轉換為域名或數字 IP。類似地，端口號可以表示為服務名(例如:"http"端口80)。在下面的示例中，我們請求客戶端 IP 位址和端口號的數字版本。
 ```cpp
     socklen_t clientaddrsize = sizeof(clientaddr);
     int client_id = accept(sock_id, (struct sockaddr *) &clientaddr, &clientaddrsize);
