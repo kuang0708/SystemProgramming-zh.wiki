@@ -51,7 +51,7 @@ signal(SIGPIPE,handle_sigpipe)
              &clientaddrsize);
 ```
 
-我們已經看到了`getaddrinfo`，它可以構建 addrinfo 條目的鍊錶(每個鍊錶都可以包含套接字配置數據)。如果我們想將套接字數據轉換為 IP 和端口地址，該怎麼辦?輸入`getnameinfo`，它可用於將本地或遠程套接字信息轉換為域名或數字 IP。類似地，端口號可以表示為服務名(例如:"http"端口80)。在下面的示例中，我們請求客戶端 IP 位址和端口號的數字版本。
+我們已經看到了`getaddrinfo`，它可以構建 addrinfo 條目的鍊錶(每個鍊錶都可以包含套接字配置數據)。如果我們想將套接字數據轉換為 IP 和端口地址，該怎麼辦?輸入`getnameinfo`，它可用於將本地或遠程套接字信息轉換為域名或數字 IP。類似地，端口號可以表示為服務名(例如:"http"端口 80)。在下面的示例中，我們請求客戶端 IP 位址和端口號的數字版本。
 ```cpp
     socklen_t clientaddrsize = sizeof(clientaddr);
     int client_id = accept(sock_id, (struct sockaddr *) &clientaddr, &clientaddrsize);
