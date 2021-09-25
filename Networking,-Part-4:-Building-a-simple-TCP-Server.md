@@ -111,4 +111,4 @@ setsockopt(sfd, SOL_SOCKET, SO_REUSEPORT, &optval, sizeof (optval));
 bind(....
 ```
 
-這是 Here's [an extended stackoverflow introductory discussion of `SO_REUSEPORT`](http://stackoverflow.com/questions/14388706/socket-options-so-reuseaddr-and-so-reuseport-how-do-they-differ-do-they-mean-t).
+這是 [延伸閱讀 stackoverflow introductory discussion of `SO_REUSEPORT`](http://stackoverflow.com/questions/14388706/socket-options-so-reuseaddr-and-so-reuseport-how-do-they-differ-do-they-mean-t).
