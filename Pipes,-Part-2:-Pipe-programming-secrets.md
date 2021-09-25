@@ -37,7 +37,7 @@ Parent 點發送字節 `H,i,(space),C...!`進入管道(如果管道滿了，這�
 ```cpp
         while ((bytesread = read(fd[0], &buf, 1)) > 0) {
             putchar(buf);
-            if (buf == '!') break; /* 消息結束 */
+            if (buf == '!') break; /* 訊息結束 */
         }
 ```
 當子進程退出時，消息將刷新到終端。
