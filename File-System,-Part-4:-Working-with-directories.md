@@ -45,6 +45,7 @@ closedir(dirp);
 symlink(const char *target, const char *symlink);
 ```
 要在 shell 中創建符號鏈接，請使用 `ln -s `
+
 要將鏈接的內容作為文件讀取，請使用 `readlink`
 
 ```
