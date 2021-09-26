@@ -6,7 +6,7 @@
 * DNS
 * TCP 客戶端呼叫
 * TCP 服務器呼叫
-* 關閉
+* shutdown
 * recvfrom
 * epoll  vs select
 * RPC
