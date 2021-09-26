@@ -13,10 +13,10 @@
 
 # 問題
 * 有 15 個直接塊，2 個雙塊，3 個三重間接，4kb 塊和 4 字節條目的文件系統上的文件能有多大?(假設有足夠的無限塊)
-* 什麼是超級塊?Inode 呢?Datablock 呢?
+* 什麼是超級塊? Inode 呢?Datablock 呢?
 * 如何簡化`/./proc/../dev/./random/`
-* 在 ext2 中，什麼存儲在inode中，什麼存儲在目錄項中?
-* /sys， /proc， /dev/random和/dev/urandom是什麼?
+* 在 ext2 中，什麼存儲在 inode 中，什麼存儲在目錄項中?
+* /sys， /proc， /dev/random和/dev/urandom 是什麼?
 * 什麼是權限位?
 * 如何使用 chmod 設置用戶/組/所有者讀/寫/執行權限?
 * “dd”命令做什麼?
