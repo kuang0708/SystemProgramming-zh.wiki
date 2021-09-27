@@ -122,7 +122,7 @@ int main(int argc, char**argv) {
 `system`將呼叫 fork，執行通過參數傳遞的命令，原始父進程將等待此操作完成。這也意味著`system`是一個阻塞呼叫:父進程不能繼續，直到`system`啟動的進程退出。這可能有用，也可能沒用。而且，`system`實際上會創建一個 shell，然後給它一個字符串，這比直接使用`exec`要多。標準 shell 將使用`PATH`環境變量來搜索與命令匹配的文件名。對於許多簡單的run-this-command問題，使用 system 通常就足夠了，但對於更複雜或微妙的問題，它很快就會受到限制，而且它隱藏了 fork- execute -wait 模式的機制，因此我們鼓勵您學習和使用`fork ``exec`和`waitpid`。
 ## 最愚蠢的 fork 範例是什麼？
 下面顯示了一個有點愚蠢的例子。它會打印什麼？嘗試對您的程序使用多個參數。
-```coo
+```cpp
 #include <unistd.h>
 #include <stdio.h>
 int main(int argc, char **argv) {
