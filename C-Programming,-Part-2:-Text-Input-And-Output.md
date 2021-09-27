@@ -10,7 +10,7 @@ printf("Debug: The string and int are stored at: %p and %p\n", name, &score );
 // name已經是一個char指標了，它指向陣列的開始。
 // 我們需要“&”來得到int變數的位址
 ```
-預設情況下，為了提高性能，`printf` 在緩衝區滿了或輸出換行之前 (通過調用 write) 不會實際寫入任何內容。
+預設情況下，為了提高性能，`printf` 在緩衝區滿了或輸出換行之前 (通過呼叫 write) 不會實際寫入任何內容。
 ## 我還能如何打印字串和單個字元?
 使用 `puts(name)` 和 `putchar(c)`，其中 name 是指向 c 字串的指標，而 c 只是一個 `char`。
 ## 如何輸出到其他檔案流上?
@@ -40,7 +40,7 @@ int main(){
 }
 ```
 ## `perror` 有甚麼幫助呢?
-假設您有一個函數調用剛剛失敗(因為您檢查了手冊，它是一個失敗的回傳代碼)。`perror(const char* message)`將打印錯誤的英文版本到 stderr。
+假設您有一個函數呼叫剛剛失敗(因為您檢查了手冊，它是一個失敗的回傳代碼)。`perror(const char* message)`將打印錯誤的英文版本到 stderr。
 ```cpp
 int main(){
     int ret = open("IDoNotExist.txt", O_RDONLY);
@@ -52,10 +52,10 @@ int main(){
 }
 ```
 # 解析輸入
-## 如何從字符串中解析數字?
+## 如何從字符中解析數字?
 使用 `long int strtol(const char *nptr, char **endptr, int base);` 或者 `long long int` `strtoll(const char *nptr, char **endptr, int base);`
 
-這些函數做的是把你的字符串 *nptr 的指標和一個基數(如二進制，八進制，十進制，十六進制等)和一個可選的指標 endptr，並回傳一個解析值。
+這些函數做的是把你的字符 *nptr 的指標和一個基數(如二進制，八進制，十進制，十六進制等)和一個可選的指標 endptr，並回傳一個解析值。
 ```cpp
 int main(){
 const char *nptr = "1A2436";
@@ -64,14 +64,14 @@ long int result = strtol(nptr, &endptr, 16);
 return 0;
 }
 ```
-不過要小心!錯誤處理很棘手的，因為函數不會回傳值錯誤代碼。如果你給它一個不是數字的字符串，它將回傳 0。這意味著你不能區分一個有效的 “0” 和一個無效的字符串。有關無效值和越界值的漫步行為的詳細信息，請參閱手冊。一個更安全的替代方法是使用 `sscanf`(並檢查回傳值)。
+不過要小心!錯誤處理很棘手的，因為函數不會回傳值錯誤代碼。如果你給它一個不是數字的字符，它將回傳 0。這意味著你不能區分一個有效的 “0” 和一個無效的字符。有關無效值和越界值的漫步行為的詳細信息，請參閱手冊。一個更安全的替代方法是使用 `sscanf`(並檢查回傳值)。
 ```cpp
 int main(){
     const char *input = "0"; // or "!##@" or ""
     char* endptr;
     long int parsed = strtol(input, &endptr, 10);
     if(parsed == 0){
-        // 要是輸入的字符串不是一個有效的 base-10數字，或它真的是零!
+        // 要是輸入的字符不是一個有效的 base-10 數字，或它真的是零!
     }
     return 0;
 }
