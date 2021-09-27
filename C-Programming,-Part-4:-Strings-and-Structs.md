@@ -1,11 +1,11 @@
 # Strings, Structs, and Gotcha's
 ## 甚麼是 string ?
 ![](https://camo.githubusercontent.com/c0e91fa1595480f4e1ba8d05d56dcb42bef05f685d83dfed7d6511a358136302/68747470733a2f2f692e696d6775722e636f6d2f43677378795a622e706e67)
-在C語言中，由於歷史原因，我們使用以 [Null結尾](https://en.wikipedia.org/wiki/Null-terminated_string)的字符串而不是以[Length Prefixed](https://en.wikipedia.org/wiki/String_(computer_science)#Length-prefixed) 的字符串。對於您的日常編程來說，這意味著您需要記住 null 字符!在 C 語言中，字符串被定義為一串字節，直到你達到'\0'或  Null 字節。
+在 C 語言中，由於歷史原因，我們使用以 [Null 結尾](https://en.wikipedia.org/wiki/Null-terminated_string)的字符而不是以[Length Prefixed](https://en.wikipedia.org/wiki/String_(computer_science)#Length-prefixed) 的字符。對於您的日常編程來說，這意味著您需要記住 null 字符!在 C 語言中，字符被定義為一串字節，直到你達到'\0'或  Null 字節。
 ## Two places for strings
-當你定義一個常量字符串 (即`char* str = "constant"`形式的字符串)時，該字符串存儲在**read-only**的數據段或代碼段中，這意味著任何修改字符串的嘗試都會導致段錯誤。
+當你定義一個常量字符 (即`char* str = "constant"`形式的字符)時，該字符存儲在**read-only**的數據段或代碼段中，這意味著任何修改字符的嘗試都會導致段錯誤。
 
-但是，如果是`malloc`的空間，則可以將該字符串更改為他們想要的任何字符串。
+但是，如果是`malloc`的空間，則可以將該字符更改為他們想要的任何字符。
 ## 記憶體管理不善
 一個常見的問題是，當您編寫以下內容時
 ```cpp
@@ -14,39 +14,39 @@ char* hello_string = malloc(14);
 // hello_string ----> | g | a | r | b | a | g | e | g | a | r | b | a | g | e |
                        ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾
 hello_string = "Hello Person!";
-// (文本段中的常量字符串)
+// (文本段中的常量字符)
 // hello_string ----> [ "H" , "e" , "l" , "l" , "o" , " " , "P" , "e" , "r" , "s" , "o" , "n" , "!" , "\0" ]
                        ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___
 // memory_leak -----> | g | a | r | b | a | g | e | g | a | r | b | a | g | e |
                        ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾
 hello_string[9] = 't'; //segfault!!
 ```
-我們做了什麼?我們為 14 字節分配了空間，重新分配了指針，並成功地進行了分段!記住要跟踪指針在做什麼。你可能想要做的是使用一個`string.h`函數`strcpy`。
+我們做了什麼?我們為 14 字節分配了空間，重新分配了指標，並成功地進行了分段!記住要跟踪指標在做什麼。你可能想要做的是使用一個`string.h`函數`strcpy`。
 ```cpp
 strcpy(hello_string, "Hello Person!");
 ```
 ## 記住 NULL 字節!
-忘記用 NULL 結束字符串對字符串有很大的影響!邊界檢查很重要。 wiki書中提到的重點錯誤部分原因就是這個。
+忘記用 NULL 結束字符對字符有很大的影響!邊界檢查很重要。 wiki書中提到的重點錯誤部分原因就是這個。
 ## 我在哪裡可以找到所有這些功能的深入和任務綜合解釋?
 [Right Here!](https://linux.die.net/man/3/string)
-## 字符串信息/比較: `strlen` `strcmp`
-`Int strlen(const char *s)`返回不包括空字節的字符串長度
+## 字符信息/比較: `strlen` `strcmp`
+`Int strlen(const char *s)`返回不包括空字節的字符長度
 
-`Int strcmp(const char *s1, const char *s2)`返回一個整數，確定字符串的字典順序。如果 s1 在字典中位於s2之前，則回傳 -1。如果兩個字符串相等，則為 0。其他 1。
+`Int strcmp(const char *s1, const char *s2)`返回一個整數，確定字符的字典順序。如果 s1 在字典中位於s2之前，則回傳 -1。如果兩個字符相等，則為 0。其他 1。
 
-對於大多數這些函數，他們希望字符串是可讀的，而不是 NULL，但當你傳遞 NULL時，有未定義的行為。
-## 字符串改變:`strcpy ``strcat ``strdup`
-`char *strcpy(char *dest, const char *src)`將`src`處的字符串複製到`dest`，假設dest有足夠的空間存放src
+對於大多數這些函數，他們希望字符是可讀的，而不是 NULL，但當你傳遞 NULL時，有未定義的行為。
+## 字符改變:`strcpy ``strcat ``strdup`
+`char *strcpy(char *dest, const char *src)`將`src`處的字符複製到`dest`，假設dest有足夠的空間存放src
 
-`char *strcat(char *dest, const char *src)`將`src`處的字符串連接到目的地的末尾。這個函數假設在目的地的末尾有足夠的空間容納`src`，包括NULL字節
+`char *strcat(char *dest, const char *src)`將`src`處的字符連接到目的地的末尾。這個函數假設在目的地的末尾有足夠的空間容納`src`，包括NULL字節
 
-`char *strdup(const char *dest)`返回該字符串的一個`malloc`'ed副本。
-## 字符串搜索: `strchr ``strstr`
-`char *strchr(const char *haystack, int Needle) `返回指向 `haystack `中第一個出現的 Needle 的指針。如果沒有找到，則返回 `NULL`。
+`char *strdup(const char *dest)`返回該字符的一個`malloc`'ed副本。
+## 字符搜索: `strchr ``strstr`
+`char *strchr(const char *haystack, int Needle) `返回指向 `haystack `中第一個出現的 Needle 的指標。如果沒有找到，則返回 `NULL`。
 
-`char *strstr(const char *haystack, const char *needle) `同上，但這次是一個字符串！
-## 字符串標記: `strtok`
-一個危險但有用的函數 strtok 接受一個字符串並對其進行標記。這意味著它將把字符串轉換成單獨的字符串。這個函數有很多規格，所以請閱讀手冊，下面是一個虛構的例子。
+`char *strstr(const char *haystack, const char *needle) `同上，但這次是一個字符！
+## 字符標記: `strtok`
+一個危險但有用的函數 strtok 接受一個字符並對其進行標記。這意味著它將把字符轉換成單獨的字符。這個函數有很多規格，所以請閱讀手冊，下面是一個虛構的例子。
 ```cpp
 #include <stdio.h>
 #include <string.h>
@@ -72,13 +72,13 @@ tricky
 char* upped = strdup("strtok,is,tricky,,,!!");
 ```
 ## 記憶體移動:`memcpy`和`memmove`
-為什麼`memcpy`和`memmove`都在`<string.h>`中?因為字符串本質上是原始記憶體，末尾有一個空字節!
+為什麼`memcpy`和`memmove`都在`<string.h>`中?因為字符本質上是原始記憶體，末尾有一個空字節!
 
 `void *memcpy(void *dest, const void *src, size_t n)`將從`src`到`dest`移動`n`個字節。這是我的機器例子中的經典作品之一，因為很多時候，valgrind無法挑選它，因為它看起來像在你的機器上工作。當自動分級器命中，失敗。考慮一下更安全的版本。
 
 `Void *memmove(Void *dest, const Void *src, size_t n)`做同樣的事情，但如果記憶體區域重疊，那麼它保證所有的字節將被正確複製。
 ## 所以甚麼是`struct`?
-在低級別的術語中，結構體只是一塊連續的內存，僅此而已。就像數組一樣，結構體有足夠的空間來保存它的所有成員。但與數組不同的是，它可以存儲不同的類型。考慮上面聲明的 contact 結構
+在低級別的術語中，結構體只是一塊連續的記憶體，僅此而已。就像陣列一樣，結構體有足夠的空間來保存它的所有成員。但與陣列不同的是，它可以存儲不同的類型。考慮上面聲明的 contact 結構
 ```cpp
 struct contact {
     char firstname[20];
@@ -102,7 +102,7 @@ typedef struct optional_name {
     ...
 } contact;
 ```
-如果在沒有進行任何優化和重新排序的情況下編譯代碼，則可以預期每個變量的地址如下所示。
+如果在沒有進行任何優化和重新排序的情況下編譯代碼，則可以預期每個變量的位址如下所示。
 ```cpp
 &person           // 0x100
 &person.firstname // 0x100 = 0x100+0x00
@@ -121,7 +121,7 @@ typedef struct {
 const char* to_convert = "person";
 int length = strlen(to_convert);
 
-// 讓我們轉換成一個 c 字符串
+// 讓我們轉換成一個 c 字符
 string* person;
 person = malloc(sizeof(string) + length+1);
 /*
@@ -144,7 +144,7 @@ person = | 0 | 0 | 0 | 6 |   |   |   |   |   |   |   |
 
 strcpy(person->c_str, to_convert);
 /*
-現在我們的字符串在結構體的末尾被正確地填充了
+現在我們的字符在結構體的末尾被正確地填充了
           ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ____
 person = | 0 | 0 | 0 | 6 | p | e | r | s | o | n | \0 |
           ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾‾
@@ -153,7 +153,7 @@ person = | 0 | 0 | 0 | 6 | p | e | r | s | o | n | \0 |
 strcmp(person->c_str, "person") == 0 //The strings are equal!
 ```
 ## 但不是每個 structs 都是完美的
-結構可能需要[填充](http://www.catb.org/esr/structure-packing/)(教程)。這是因為在早期(甚至現在)，當你必須從內存中獲取地址時，你必須在 32 位或 64 位元中做它。這也意味著您只能請求該地址的倍數。這意味著
+結構可能需要[填充](http://www.catb.org/esr/structure-packing/)(教程)。這是因為在早期(甚至現在)，當你必須從記憶體中獲取位址時，你必須在 32 位元或 64 位元中做它。這也意味著您只能請求該位址的倍數。這意味著
 ```cpp
 struct picture{
     int height;
@@ -196,7 +196,7 @@ struct __attribute__((packed, aligned(4))) picture{
 picture = |       |               |       |               |
            ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾
 ```
-但是現在，每次我想要訪問`data`或`encoding`，我必須做兩次內存訪問。您可以做的另一件事是重新排序結構，儘管這不總是可能的
+但是現在，每次我想要訪問`data`或`encoding`，我必須做兩次記憶體訪問。您可以做的另一件事是重新排序結構，儘管這不總是可能的
 ```cpp
 struct picture{
     int height;
