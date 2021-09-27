@@ -1,19 +1,19 @@
 # 主題
-* C 字符串表示形式
-* C 字符串作為指標
+* C 字符表示形式
+* C 字符作為指標
 * Char p[]vs Char * p
-* 簡單的 C 字符串函數(strcmp, strcat, strcpy)
+* 簡單的 C 字符函數(strcmp, strcat, strcpy)
 * 運算符字符
 * Sizeof x vs x*
 * Heap 記憶體中
-* 調用 Heap 分配
+* 呼叫 Heap 分配
 * 順從的指標
 * 取址運算符
 * 指標的算術
-* 字符串重複
-* 字符串截斷
+* 字符重複
+* 字符截斷
 * 雙重釋放錯誤
-* 字符串字面值
+* 字符字面值
 * 打印格式
 * 記憶體越界錯誤
 * 靜態記憶體
@@ -40,7 +40,7 @@ char str1[] = "another";
 char *str2 = "another one";
 ```
 * 在 C 語言中，甚麼是 string?
-* 編寫一個簡單的`my_strcmp`。那麼`my_strcat`, `my_strcpy`，或者`my_strdup`呢?好處:編寫函數時只遍歷字符串一次。
+* 編寫一個簡單的`my_strcmp`。那麼`my_strcat`, `my_strcpy`，或者`my_strdup`呢?好處:編寫函數時只遍歷字符一次。
 * 以下內容通常應該回傳什麼?
 
 ```cpp
@@ -65,7 +65,7 @@ ptr[1] = malloc(20); //0x300
   * `*((int)(ptr + 1)) + 3`
 ```
 * 我們如何防止 double free errors?
-* 打印字符串、`int`或`char`的 printf 說明符是什麼?
+* 打印字符、`int`或`char`的 printf 說明是什麼?
 * 以下代碼有效嗎?如果是這樣,為什麼?輸出位於哪裡?
 
 ```cpp
@@ -76,8 +76,8 @@ char *foo(int var){
 }
 ```
 
-* 編寫一個函數，它接受一個字符串並打開該文件，每次打印 40 字節的文件，但每次打印都會反轉字符串(嘗試使用POSIX API)。
-* POSIX 文件描述符模型和 C 的 `FILE*` 之間有什麼區別(即使用了什麼函數調用，哪些是緩衝的)?POSIX是否在內部使用 C 的`FILE*`，反之亦然?
+* 編寫一個函數，它接受一個字符並打開該文件，每次打印 40 字節的文件，但每次打印都會反轉字符(嘗試使用POSIX API)。
+* POSIX 文件描述符模型和 C 的 `FILE*` 之間有什麼區別(即使用了什麼函數呼叫，哪些是緩衝的)?POSIX是否在內部使用 C 的`FILE*`，反之亦然?
 
 
  [Back: C Programming, Part 5: Debugging](https://github.com/kuang0708/SystemProgramming-zh/wiki/C-Programming,-Part-5:-Debugging)
