@@ -1,21 +1,21 @@
 # 記憶體錯誤
-## 字符串常量是 Read-Only
+## 字符常量是 Read-Only
 ```cpp
 char array[] = "Hi!"; // 陣列包含一個可變的副本
 strcpy(array, "OK");
 
-char *ptr = "Can't change me"; // ptr 指向一些不可變內存
+char *ptr = "Can't change me"; // ptr 指向一些不可變記憶體
 strcpy(ptr, "Will not work");
 ```
-字符串字面值是存儲在程序代碼段中的字符數組，它是不可變的。兩個字符串字面值可以共享內存中的相同空間。一個例子:
+字符字面值是存儲在程序代碼段中的字符數組，它是不可變的。兩個字符字面值可以共享記憶體中的相同空間。一個例子:
 ```cpp
 char *str1 = "Brandon Chong is the best TA";
 char *str2 = "Brandon Chong is the best TA";
 str1 == str2; // 正確
 ```
- str1 和 str2 所指向的字符串實際上可能駐留在內存中的相同位置。
+ str1 和 str2 所指向的字符實際上可能駐留在記憶體中的相同位置。
 
-然而， Char 陣列包含分配給它們的字符串字面值的深層副本，不同的陣列表示不同的記憶體位置。下列字符陣列不在記憶體中的相同位置。
+然而， Char 陣列包含分配給它們的字符字面值的深層副本，不同的陣列表示不同的記憶體位置。下列字符陣列不在記憶體中的相同位置。
 ```cpp
 char arr1[] = "Brandon Chong didn't write this";
 char arr2[] = "Brandon Chong didn't write this";
@@ -47,7 +47,7 @@ int *f() {
     return &imok;     // 靜態變量不在 stack 上
     }
 ```
-自動變量只有在作用域內才會被綁定到stack內存中。當它們超出作用域後，存儲在它們的記憶體位址中的數據就變成了未定義的。靜態變量駐留在數據段中，即使這些變量不在作用域中，也可以安全地訪問。
+自動變量只有在作用域內才會被綁定到 stack 記憶體中。當它們超出作用域後，存儲在它們的記憶體位址中的數據就變成了未定義的。靜態變量駐留在數據段中，即使這些變量不在作用域中，也可以安全地訪問。
 
 ## ` sizeof(type *)` 與 `sizeof(type)`
 ```cpp
@@ -58,7 +58,7 @@ typedef struct User user_t;
 
 user_t *user = (user_t *) malloc(sizeof (user_t *));
 ```
-在上面的例子中，我們需要為結構分配足夠的字節。相反，我們分配了足夠的字節來保存指針。寫入用戶指標可能會損壞heap。正確的代碼如下所示。
+在上面的例子中，我們需要為結構分配足夠的字節。相反，我們分配了足夠的字節來保存指標。寫入用戶指標可能會損壞 heap。正確的代碼如下所示。
 ```cpp
 struct User {
    char name[100];
@@ -67,12 +67,12 @@ typedef struct User user_t;
 
 user_t *user = (user_t *) malloc(sizeof (user_t));
 ```
-## 字符串要求`strlen(s)+1`字節
-每個字符串必須在最後一個實際字符之後有一個空字節。要存儲字符串`“Hi”`需要3個字節:`[H] [i][\0]`
+## 字符要求`strlen(s)+1`字節
+每個字符必須在最後一個實際字符之後有一個空字節。要存儲字符`“Hi”`需要 3 個字節:`[H] [i][\0]`
 ```cpp
 char *strdup(const char *input) {     /*複製'input'的值並回傳 */
     char *copy;
-    copy = malloc(sizeof (char *));   /* 不!它為指標而不是字符串分配空間 */
+    copy = malloc(sizeof (char *));   /* 不!它為指標而不是字符分配空間 */
     copy = malloc(strlen(input));     /* 幾乎……那麼空結束符呢? */
     copy = malloc(strlen(input) + 1); /* 正確了 */
     strcpy(copy, input);              /* strcpy 將提供空結束符 */
@@ -87,7 +87,7 @@ void myfunct() {
     printf("%s %s\n", array, p);
 }
 ```
-預設情況下，使用`malloc`獲得的自動(stack)變量和堆內存不會初始化為零。上面的函數會導致未定義的行為。
+預設情況下，使用`malloc`獲得的自動(stack)變量和堆記憶體不會初始化為零。上面的函數會導致未定義的行為。
 ## Double-free
 ```cpp
 char *p = malloc(10);
@@ -95,7 +95,7 @@ free(p);
 //  .. 接著 ...
 free(p); 
 ```
-兩次釋放相同的heap記憶體是錯誤的。
+兩次釋放相同的 heap 記憶體是錯誤的。
 ## Dangling Pointers
 ```cpp
 char *p = malloc(10);
@@ -104,7 +104,7 @@ free(p);
 //  .. 接著...
 strcpy(p,"World"); 
 ```
-訪問釋放的記憶體會導致未定義的行為。一個防禦性的編程實踐是在釋放內存時將指標設置為NULL，因為沒有其他可靠的方法來檢查指標是否指向有效的位址。下面的macro 完成了這個任務。
+訪問釋放的記憶體會導致未定義的行為。一個防禦性的編程實踐是在釋放記憶體時將指標設置為 NULL，因為沒有其他可靠的方法來檢查指標是否指向有效的位址。下面的 macro 完成了這個任務。
 ```cpp
 #define safer_free(p) {free(p); (p) = NULL;}
 ```
@@ -126,7 +126,7 @@ int main(void){
     printf("%s", strings[i]);
 }
 ```
-由於`getline`重用了一個buffer，`strings`陣列中的所有指針實際上都指向相同的內存。我們可以通過將`string [i]`的賦值設置為buffer的深層副本來解決這個問題。
+由於`getline`重用了一個 buffer，`strings`陣列中的所有指標實際上都指向相同的記憶體。我們可以通過將`string [i]`的賦值設置為 buffer 的深層副本來解決這個問題。
 ```cpp
 strings[i] = getline(&line, &linecap, stdin) >= 0 ? strdup(line) : "";
 ```
@@ -141,7 +141,7 @@ case 2: printf("Me too\n");
 case 3: printf("Me three\n");
 }
 ```
-沒有中斷的Case語句將繼續執行下一個Case語句的代碼。正確的代碼如下所示。最後一條語句的break是沒有必要的，因為在最後一條語句之後沒有更多的case要執行。
+沒有中斷的 Case 語句將繼續執行下一個 Case 語句的代碼。正確的代碼如下所示。最後一條語句的 break 是沒有必要的，因為在最後一條語句之後沒有更多的case要執行。
 ```cpp
 int flag = 1; // 將只會印出"I'm printed\n"
 switch (flag) {
@@ -176,7 +176,7 @@ int main(void){
   printf("%d\n", start);
 }
 ```
-呼叫library的時間實際上帶有一個參數（一個指向可以接收 `time_t `結構的內存的指針）。編譯器可能無法捕獲此錯誤，因為程序員沒有通過包含 time.h 來提供有效的函數原型。因此，在 C99 及更高版本中調用未聲明的函數是非法的。
+呼叫 library 的時間實際上帶有一個參數（一個指向可以接收 `time_t `結構的記憶體的指標）。編譯器可能無法捕獲此錯誤，因為程序員沒有通過包含 time.h 來提供有效的函數原型。因此，在 C99 及更高版本中呼叫未聲明的函數是非法的。
 ## 額外的分號
 `for`和`while`語句後面的分號將導致它們被解釋為“空迴圈”。
 ```cpp
