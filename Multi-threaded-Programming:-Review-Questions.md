@@ -86,4 +86,60 @@ int main(int argc, char** argv){
 ## Q5
 識別給定代碼中的關鍵部分。添加互斥鎖使代碼線程安全。添加條件變量調用，使`total`永遠不會變為負數或大於1000。相反，調用應該阻塞，直到安全了才能繼續。解釋為什麼需要`pthread_cond_broadcast`。
 
+```cpp
+int total;
+void add(int value) {
+ if(value < 1) return;
+ total += value;
+}
+void sub(int value) {
+ if(value < 1) return;
+ total -= value;
+}
+```
+
+## Q6
+非線程安全的數據結構有`size()` `enq`和`deq`方法。使用條件變量和互斥鎖來完成線程安全的阻塞版本。
+
+```cpp
+void enqueue(void* data) {
+  // 如果 size() 變得大於 256 應該阻塞
+  enq(data);
+}
+void* dequeue() {
+  // 如果 size() 為 0 應該阻塞
+  return deq();
+}
+```
+
+## Q7
+
+您的初創公司使用最新的交通信息提供路徑規劃。你的實習生創建了一個非線程安全的數據結構，它有兩個函數:`shortest`(使用但不修改圖)和`set_edge`(修改圖)。
+
+```cpp
+graph_t* create_graph(char* filename); // 呼叫一次
+
+// 回傳一個新的堆對象，它是從頂點 i 到 j 的最短路徑
+path_t* shortest(graph_t* graph, int i, int j); 
+
+// 更新從頂點 i 到 j 的邊
+void set_edge(graph_t* graph, int i, int j, double time); 
+  
+```
+為了提高性能，多個線程必須能夠同時調用 `shortest`，但當在`shortest`或`set_edge`中沒有其他線程在執行時，只能由一個線程修改圖。
+
+使用互斥鎖和條件變量來實現讀寫解決方案。下面顯示了一個不完整的嘗試。雖然這個嘗試是線程安全的(因此在演示日足夠了!)，但它不允許多個線程同時計算`shortest`路徑，並且沒有足夠的吞吐量。
+
+```cpp
+path_t* shortest_safe(graph_t* graph, int i, int j) {
+  pthread_mutex_lock(&m);
+  path_t* path = shortest(graph, i, j);
+  pthread_mutex_unlock(&m);
+  return path;
+}
+void set_edge_safe(graph_t* graph, int i, int j, double dist) {
+  pthread_mutex_lock(&m);
+  set_edge(graph, i, j, dist);
+  pthread_mutex_unlock(&m);
+}
 ```
