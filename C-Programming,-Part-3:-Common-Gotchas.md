@@ -7,7 +7,7 @@ strcpy(array, "OK");
 char *ptr = "Can't change me"; // ptr 指向一些不可變記憶體
 strcpy(ptr, "Will not work");
 ```
-字符字面值是存儲在程序代碼段中的字符數組，它是不可變的。兩個字符字面值可以共享記憶體中的相同空間。一個例子:
+字符字面值是存儲在程序代碼段中的字符陣列，它是不可變的。兩個字符字面值可以共享記憶體中的相同空間。一個例子:
 ```cpp
 char *str1 = "Brandon Chong is the best TA";
 char *str2 = "Brandon Chong is the best TA";
@@ -223,7 +223,7 @@ if (min(x++, 100)) printf("%d is six", x);
 int fixed_length_array[10]; // ARRAY_LENGTH(fixed_length_array) = 10
 int *dynamic_array = malloc(10); // ARRAY_LENGTH(dynamic_array) = 2 or 1
 ```
-如果有一個聲明的數組變量，如 `fixed_length_array`, `sizeof`操作符會生成陣列佔用的字節數，並用這個大小除以第一個元素的大小，就會得到陣列中的元素數量。不幸的是，指標的大小總是相同的(8或4字節)，不管它指向的陣列的大小或類型是什麼。只有編譯時聲明的陣列變量(和 [ C99 variable-length arrays](https://gcc.gnu.org/onlinedocs/gcc/Variable-Length.html))才會通過 `sizeof `公開真正的陣列大小。
+如果有一個聲明的陣列變量，如 `fixed_length_array`, `sizeof`操作符會生成陣列佔用的字節數，並用這個大小除以第一個元素的大小，就會得到陣列中的元素數量。不幸的是，指標的大小總是相同的(8或4字節)，不管它指向的陣列的大小或類型是什麼。只有編譯時聲明的陣列變量(和 [ C99 variable-length arrays](https://gcc.gnu.org/onlinedocs/gcc/Variable-Length.html))才會通過 `sizeof `公開真正的陣列大小。
 ## `sizeof`and Side-Effects
 ```cpp
 int a = 0;
