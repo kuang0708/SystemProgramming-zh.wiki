@@ -1,0 +1,89 @@
+>警告 - 問題編號可能會發生變化
+
+## Q1
+以下代碼是線程安全的嗎？將以下代碼重新設計為線程安全的。提示：如果每個調用的消息內存都是唯一的，則不需要互斥鎖。
+
+```cpp
+static char message[20];
+pthread_mutex_t mutex = PTHREAD_MUTEX_INITIALIZER;
+
+void *format(int v) {
+  pthread_mutex_lock(&mutex);
+  sprintf(message, ":%d:" ,v);
+  pthread_mutex_unlock(&mutex);
+  return message;
+}
+```
+
+## Q2
+
+下列哪個選項不會導致進程退出?
+
+* 在最後一個正在運行的線程中從pthread的啟動函數返回。
+* 從main返回的原始線程。
+* 任何導致分割錯誤的線程。
+* 任何調用`exit`的線程。
+* 在主線程中調用`pthread_exit`，而其他線程仍在運行。
+
+## Q3
+
+為以下程序將打印的“W”字符的數量寫一個數學表達式。假設 a,b,c,d 是小的正整數。您的答案可能會使用返回其最低值參數的“min”函數。
+
+```cpp
+unsigned int a=...,b=...,c=...,d=...;
+
+void* func(void* ptr) {
+  char m = * (char*)ptr;
+  if(m == 'P') sem_post(s);
+  if(m == 'W') sem_wait(s);
+  putchar(m);
+  return NULL;
+}
+
+int main(int argv, char** argc) {
+  sem_init(s,0, a);
+  while(b--) pthread_create(&tid, NULL, func, "W"); 
+  while(c--) pthread_create(&tid, NULL, func, "P"); 
+  while(d--) pthread_create(&tid, NULL, func, "W"); 
+  pthread_exit(NULL); 
+  /*當所有線程都退出時，進程將完成 */
+}
+```
+
+## Q4
+完成以下代碼。下面的代碼應該交替輸出`A`和`B`。它表示兩個輪流執行的線程。在`func`中添加條件變量調用，這樣等待的線程就不需要不斷地檢查`turn`變量。 Q: pthread_cond_broadcast 是必要的還是pthread_cond_signal 足夠?
+
+```cpp
+pthread_cond_t cv = PTHREAD_COND_INITIALIZER;
+pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
+
+void* turn;
+
+void* func(void* mesg) {
+  while(1) {
+// 添加互斥鎖和條件變量調用...
+
+    while(turn == mesg) { 
+        /* 再次輪詢...改變我 - 這個繁忙的循環會消耗 CPU 時間！ */ 
+    }
+
+    /* 在這個線程上做事*/
+    puts( (char*) mesg);
+    turn = mesg;
+    
+  }
+  return 0;
+}
+
+int main(int argc, char** argv){
+  pthread_t tid1;
+  pthread_create(&tid1, NULL, func, "A");
+  func("B"); // 無需創建另一個線程 - 只需使用主線程
+  return 0;
+}
+```
+
+## Q5
+識別給定代碼中的關鍵部分。添加互斥鎖使代碼線程安全。添加條件變量調用，使`total`永遠不會變為負數或大於1000。相反，調用應該阻塞，直到安全了才能繼續。解釋為什麼需要`pthread_cond_broadcast`。
+
+```
