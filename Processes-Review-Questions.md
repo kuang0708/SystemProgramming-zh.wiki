@@ -4,9 +4,9 @@
 * 了解 fork 和 exec 以及 waitpid 的作用。例如。如何使用它們的返回值。
 * SIGKILL 與 SIGSTOP 與 SIGINT。
 * 按下 CTRL-C 時發送的信號是什麼
-* 使用 shell 中的 kill 或 kill POSIX 調用。
-* 進程內存隔離。
-* 進程內存佈局（堆、棧等在哪裡；無效的內存地址）。
+* 使用 shell 中的 kill 或 kill POSIX 呼叫。
+* 進程記憶體隔離。
+* 進程記憶體佈局（堆、棧等在哪裡；無效的記憶體位址）。
 * 什麼是 fork bomb、殭屍和孤兒？如何創建/刪除它們。
 * getpid 與 getppid
 * 如何使用 WAIT 退出狀態 macros  WIFEXITED 等。
@@ -18,8 +18,8 @@
 * `SIGKILL`, `SIGSTOP`, `SIGCONT`, `SIGINT`之間有什麼區別?默認行為是什麼?你可以為哪些設置信號處理程序?
 * 當您按`CTRL-C`時發送什麼信號?
 * 我的終端被錨定在PID = 1337，剛剛變得沒有響應。寫我的終端命令和 C 代碼發送`SIGQUIT`給它。
-* 一個進程可以通過正常的方式改變另一個進程的內存嗎?為什麼?
-* Heap、stack、data和t ext segment 在哪裡?可以寫入哪些段?什麼是無效的內存地址?
+* 一個進程可以通過正常的方式改變另一個進程的記憶體嗎?為什麼?
+* Heap、stack、data和t ext segment 在哪裡?可以寫入哪些段?什麼是無效的記憶體位址?
 * 在 C 語言中給我寫一個fork bomb(請不要運行它)。
 * 什麼是孤兒?它是如何變成殭屍的?我怎麼做一個好家長?
 * 當你的父母告訴你你不能做某事時，你不討厭嗎?給我寫一個程序，發送`SIGSTOP`給你的父母。
