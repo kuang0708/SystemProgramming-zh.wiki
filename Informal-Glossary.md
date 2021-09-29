@@ -8,7 +8,7 @@ Anon 於 2017 年 6 月 24 日編輯了本頁· 1 版
 
 了解更多信息:http://en.wikipedia.org/wiki/Kernel_%28operating_system%29
 
-## 什麼是過程?
+## 什麼是進程?
 
 進程是運行在機器上的程序的實例。同一個程序可以有多個進程。例如，你和我可能都在運行 cat 或 gnuchess
 
