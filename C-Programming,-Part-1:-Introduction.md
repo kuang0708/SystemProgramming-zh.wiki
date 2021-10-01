@@ -69,7 +69,7 @@ ptr += 2; //ptr現在指向第一個'l'
 ```cpp
 char *ptr = "ABCDEFGH";
 int *bna = (int *) ptr;
-bna +=1; // Would cause iterate by one integer space (i.e 4 bytes on some systems)
+bna +=1; // 會導致迭代一個整數空間（即某些系統上的 4 個字節）
 ptr = (char *) bna;
 printf("%s", ptr);
 /* 注意如何只打印‘EFGH’。這是為什麼呢?正如上面提到的，當表演的時候
