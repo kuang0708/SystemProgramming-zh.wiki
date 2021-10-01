@@ -48,25 +48,32 @@
 ## 你的鄰居工作效率太高了嗎?”C pre-processors的救援!
 
 使用 C 預處理器重新定義常見的關鍵字，例如:
-
+```c
     #define if while
+```
+
 提示:將這一行放到一個標準的include文件中，例如/usr/include/stdio.h
 
 ## 如果 C pre-processors，誰還需要函數呢?
 
 好吧，這更像是一個陷阱。當使用看起來像函數時要小心…
 
+```c
     #define min(a,b) a<b?a:b
+```
 
 對於 a 和 b 的最小值的完美合理的定義。然而， pre-processor只是一個簡單的文本分析器，所以優先級可以咬你:
 
+```c
     int value = -min(2,3); // Should be -2?
+```
+
 是擴大到
-
+```
     int value = -2<3 ? 2 :3; // Oops.. result will be 2
-
+```
 部分修復是用 () 包裝每個參數和整個表達式:
-
+```c
     #define min(a,b) (  (a) < (b) ?(a):(b) )
-
+```
 然而，這仍然不是一個函數!例如，你可以看到為什麼 min(i++，10) 可能會增加 i 一兩次!?
