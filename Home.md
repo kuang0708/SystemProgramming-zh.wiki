@@ -34,36 +34,36 @@ Welcome to the SystemProgramming-zh wiki!
 ## 1. Learning C
 * [[C Programming, Part 1: Introduction]]
 * [[C Programming, Part 2: Text Input And Output]]
-   * [Printing to/Reading from Streams](https://github.com/angrave/SystemProgramming/wiki/C-Programming%2C-Part-2%3A-Text-Input-And-Output#printing-to-streams)
+   * [Printing to/Reading from Streams](./C-Programming%2C-Part-2%3A-Text-Input-And-Output#printing-to-streams)
    * [Parsing Input](./C-Programming%2C-Part-2%3A-Text-Input-And-Output#parsing-input)
 * [[C Programming, Part 3: Common Gotchas]]
-   * [Memory Mistakes](https://github.com/angrave/SystemProgramming/wiki/C-Programming%2C-Part-3%3A-Common-Gotchas#memory-mistakes)
-   * [Logic/Programming Flow](https://github.com/angrave/SystemProgramming/wiki/C-Programming%2C-Part-3%3A-Common-Gotchas#logic-and-program-flow-mistakes)
-   * [Other Gotchas](https://github.com/angrave/SystemProgramming/wiki/C-Programming%2C-Part-3%3A-Common-Gotchas#other-gotchas)
+   * [Memory Mistakes](./C-Programming%2C-Part-3%3A-Common-Gotchas#memory-mistakes)
+   * [Logic/Programming Flow](./C-Programming%2C-Part-3%3A-Common-Gotchas#logic-and-program-flow-mistakes)
+   * [Other Gotchas](./C-Programming%2C-Part-3%3A-Common-Gotchas#other-gotchas)
 * [[C Programming, Part 4: Strings and Structs]]
-   * [Strings](https://github.com/angrave/SystemProgramming/wiki/C-Programming%2C-Part-4%3A-Strings-and-Structs#strings-structs-and-gotchas)
-   * [Structs](https://github.com/angrave/SystemProgramming/wiki/C-Programming%2C-Part-4%3A-Strings-and-Structs#so-whats-a-struct)
+   * [Strings](./C-Programming%2C-Part-4%3A-Strings-and-Structs#strings-structs-and-gotchas)
+   * [Structs](./C-Programming%2C-Part-4%3A-Strings-and-Structs#so-whats-a-struct)
 * [[C Programming, Part 5: Debugging]]
-   * [In Code Debugging](https://github.com/angrave/SystemProgramming/wiki/C-Programming%2C-Part-5%3A-Debugging#in-code-debugging)
-   * [Valgrind](https://github.com/angrave/SystemProgramming/wiki/C-Programming%2C-Part-5%3A-Debugging#valgrind)
-   * [Tsan](https://github.com/angrave/SystemProgramming/wiki/C-Programming%2C-Part-5%3A-Debugging#tsan)
-   * [GDB](https://github.com/angrave/SystemProgramming/wiki/C-Programming%2C-Part-5%3A-Debugging#gdb)
+   * [In Code Debugging](./C-Programming%2C-Part-5%3A-Debugging#in-code-debugging)
+   * [Valgrind](./C-Programming%2C-Part-5%3A-Debugging#valgrind)
+   * [Tsan](./C-Programming%2C-Part-5%3A-Debugging#tsan)
+   * [GDB](./C-Programming%2C-Part-5%3A-Debugging#gdb)
 * [[C Programming, Review Questions]]
 
 ## 2. Processes
 * [[Kernel, Shells, Terminals Oh My!]]
 * [[Processes, Part 1: Introduction]]
-   * [Overview](https://github.com/angrave/SystemProgramming/wiki/Processes,-Part-1:-Introduction#overview)
-   * [Process Contents](https://github.com/angrave/SystemProgramming/wiki/Processes,-Part-1:-Introduction#process-contents)
-   * [Bonus: More Contents](https://github.com/angrave/SystemProgramming/wiki/Processes,-Part-1:-Introduction#process-functionslimitations-bonus)
+   * [Overview](./Processes,-Part-1:-Introduction#overview)
+   * [Process Contents](./Processes,-Part-1:-Introduction#process-contents)
+   * [Bonus: More Contents](./Processes,-Part-1:-Introduction#process-functionslimitations-bonus)
 * [[Forking, Part 1: Introduction]]
-   * [Introduction](https://github.com/angrave/SystemProgramming/wiki/Forking%2C-Part-1%3A-Introduction#intro-to-fork)
-   * [Waiting and Execing](https://github.com/angrave/SystemProgramming/wiki/Forking%2C-Part-1%3A-Introduction#waiting-and-execing)
+   * [Introduction](./Forking%2C-Part-1%3A-Introduction#intro-to-fork)
+   * [Waiting and Execing](./Forking%2C-Part-1%3A-Introduction#waiting-and-execing)
 * [[Forking, Part 2: Fork, Exec, Wait]]
-   * [The Pattern](https://github.com/angrave/SystemProgramming/wiki/Forking,-Part-2:-Fork,-Exec,-Wait#the-pattern)
-   * [Zombies](https://github.com/angrave/SystemProgramming/wiki/Forking,-Part-2:-Fork,-Exec,-Wait#zombies)
+   * [The Pattern](./Forking,-Part-2:-Fork,-Exec,-Wait#the-pattern)
+   * [Zombies](./Forking,-Part-2:-Fork,-Exec,-Wait#zombies)
 * [[Process Control, Part 1: Wait macros, using signals]]
-   * [Wait Macros](https://github.com/angrave/SystemProgramming/wiki/Process-Control%2C-Part-1%3A-Wait-macros%2C-using-signals#wait-macros)
+   * [Wait Macros](./Process-Control%2C-Part-1%3A-Wait-macros%2C-using-signals#wait-macros)
    * [Signals](https://github.com/angrave/SystemProgramming/wiki/Process-Control%2C-Part-1%3A-Wait-macros%2C-using-signals#signals)
 * [[Processes Review Questions]]
 
