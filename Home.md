@@ -64,43 +64,43 @@ Welcome to the SystemProgramming-zh wiki!
    * [Zombies](./Forking,-Part-2:-Fork,-Exec,-Wait#zombies)
 * [[Process Control, Part 1: Wait macros, using signals]]
    * [Wait Macros](./Process-Control%2C-Part-1%3A-Wait-macros%2C-using-signals#wait-macros)
-   * [Signals](https://github.com/angrave/SystemProgramming/wiki/Process-Control%2C-Part-1%3A-Wait-macros%2C-using-signals#signals)
+   * [Signals](./Process-Control%2C-Part-1%3A-Wait-macros%2C-using-signals#signals)
 * [[Processes Review Questions]]
 
 ## 3. Memory and Allocators
 * [[Memory, Part 1: Heap Memory Introduction]]
-   * [C Dynamic Memory Allocation](https://github.com/angrave/SystemProgramming/wiki/Memory,-Part-1:-Heap-Memory-Introduction#c-dynamic-memory-allocation)
-   * [Introduction to Allocating](https://github.com/angrave/SystemProgramming/wiki/Memory,-Part-1:-Heap-Memory-Introduction#intro-to-allocating)
+   * [C Dynamic Memory Allocation](./Memory,-Part-1:-Heap-Memory-Introduction#c-dynamic-memory-allocation)
+   * [Introduction to Allocating](./Memory,-Part-1:-Heap-Memory-Introduction#intro-to-allocating)
 * [[Memory, Part 2: Implementing a Memory Allocator]]
-   * [Memory Allocator Tutorial](https://github.com/angrave/SystemProgramming/wiki/Memory%2C-Part-2%3A-Implementing-a-Memory-Allocator#memory-allocator-tutorial)
+   * [Memory Allocator Tutorial](./Memory%2C-Part-2%3A-Implementing-a-Memory-Allocator#memory-allocator-tutorial)
 * [[Memory, Part 3: Smashing the Stack Example]]
 * [[Memory Review Questions]]
 
 ## 4. Intro to Pthreads
 * [[Pthreads, Part 1: Introduction]]
-   * [Intro to Threads](https://github.com/angrave/SystemProgramming/wiki/Pthreads,-Part-1:-Introduction#intro-to-threads)
-   * [Simple Pthreads](https://github.com/angrave/SystemProgramming/wiki/Pthreads,-Part-1:-Introduction#simple-usage)
+   * [Intro to Threads](./Pthreads,-Part-1:-Introduction#intro-to-threads)
+   * [Simple Pthreads](./Pthreads,-Part-1:-Introduction#simple-usage)
 * [[Pthreads, Part 2: Usage in Practice]]
-   * [More pthread Functions](https://github.com/angrave/SystemProgramming/wiki/Pthreads,-Part-2:-Usage-in-Practice#more-pthread-functions)
-   * [Intro to Race Conditions](https://github.com/angrave/SystemProgramming/wiki/Pthreads,-Part-2:-Usage-in-Practice#intro-to-race-conditions)
+   * [More pthread Functions](./Pthreads,-Part-2:-Usage-in-Practice#more-pthread-functions)
+   * [Intro to Race Conditions](./Pthreads,-Part-2:-Usage-in-Practice#intro-to-race-conditions)
 * [[Pthreads, Part 3: Parallel Problems (Bonus) ]]
 * [[Pthread Review Questions]]
 
 ## 5. Synchronization
 * [[Synchronization, Part 1: Mutex Locks]]
-    * [Solving Critical Sections](https://github.com/angrave/SystemProgramming/wiki/Synchronization,-Part-1:-Mutex-Locks#solving-critical-sections)
-    * [Mutex Gotchas](https://github.com/angrave/SystemProgramming/wiki/Synchronization,-Part-1:-Mutex-Locks#mutex-gotchas)
+    * [Solving Critical Sections](./Synchronization,-Part-1:-Mutex-Locks#solving-critical-sections)
+    * [Mutex Gotchas](./Synchronization,-Part-1:-Mutex-Locks#mutex-gotchas)
 * [[Synchronization, Part 2: Counting Semaphores]]
 * [[Synchronization, Part 3: Working with Mutexes And Semaphores]]
-    * [Thread Safe Stack](https://github.com/angrave/SystemProgramming/wiki/Synchronization%2C-Part-3%3A-Working-with-Mutexes-And-Semaphores#thread-safe-stack)
-    * [Stack Semaphores](https://github.com/angrave/SystemProgramming/wiki/Synchronization%2C-Part-3%3A-Working-with-Mutexes-And-Semaphores#stack-semaphores)
+    * [Thread Safe Stack](./Synchronization%2C-Part-3%3A-Working-with-Mutexes-And-Semaphores#thread-safe-stack)
+    * [Stack Semaphores](./Synchronization%2C-Part-3%3A-Working-with-Mutexes-And-Semaphores#stack-semaphores)
 * [[Synchronization, Part 4: The Critical Section Problem]]
-    * [Candidate Solutions](https://github.com/angrave/SystemProgramming/wiki/Synchronization%2C-Part-4%3A-The-Critical-Section-Problem#candidate-solutions)
-    * [Working Solutions](https://github.com/angrave/SystemProgramming/wiki/Synchronization%2C-Part-4%3A-The-Critical-Section-Problem#working-solutions)
-    * [Hardware Solutions](https://github.com/angrave/SystemProgramming/wiki/Synchronization%2C-Part-4%3A-The-Critical-Section-Problem#hardware-solutions)
+    * [Candidate Solutions](./Synchronization%2C-Part-4%3A-The-Critical-Section-Problem#candidate-solutions)
+    * [Working Solutions](./Synchronization%2C-Part-4%3A-The-Critical-Section-Problem#working-solutions)
+    * [Hardware Solutions](./Synchronization%2C-Part-4%3A-The-Critical-Section-Problem#hardware-solutions)
 * [[Synchronization, Part 5: Condition Variables]]
-    * [Intro To Condition Variables](https://github.com/angrave/SystemProgramming/wiki/Synchronization%2C-Part-5%3A-Condition-Variables#intro-to-condition-variables)
-    * [Implementing a Counting Semaphore](https://github.com/angrave/SystemProgramming/wiki/Synchronization%2C-Part-5%3A-Condition-Variables#implementing-counting-semphore)
+    * [Intro To Condition Variables](./Synchronization%2C-Part-5%3A-Condition-Variables#intro-to-condition-variables)
+    * [Implementing a Counting Semaphore](./Synchronization%2C-Part-5%3A-Condition-Variables#implementing-counting-semphore)
 * [[Synchronization, Part 6: Implementing a barrier]]
 * [[Synchronization, Part 7: The Reader Writer Problem]]
 * [[Synchronization, Part 8: Ring Buffer Example]]
@@ -111,22 +111,22 @@ Welcome to the SystemProgramming-zh wiki!
 * [[Deadlock, Part 1: Resource Allocation Graph]]
 * [[Deadlock, Part 2: Deadlock Conditions]]
 * [[Deadlock, Part 3: Dining Philosophers]]
-    * [Failed Solutions](https://github.com/angrave/SystemProgramming/wiki/Deadlock,-Part-3:-Dining-Philosophers#failed-solutions)
-    * [Viable Solutions](https://github.com/angrave/SystemProgramming/wiki/Deadlock,-Part-3:-Dining-Philosophers#viable-solutions)
+    * [Failed Solutions](./Deadlock,-Part-3:-Dining-Philosophers#failed-solutions)
+    * [Viable Solutions](./Deadlock,-Part-3:-Dining-Philosophers#viable-solutions)
 * [[Deadlock Review Questions]]
 
 ## 7. Inter-process Communication & Scheduling
 * [[Virtual Memory, Part 1: Introduction to Virtual Memory]]
-    * [What is Virtual Memory?](https://github.com/angrave/SystemProgramming/wiki/Virtual-Memory%2C-Part-1%3A-Introduction-to-Virtual-Memory#what-is-virtual-memory)
-    * [Advanced Frames and Protections](https://github.com/angrave/SystemProgramming/wiki/Virtual-Memory%2C-Part-1%3A-Introduction-to-Virtual-Memory#advanced-frames-and-page-protections)
+    * [What is Virtual Memory?](./Virtual-Memory%2C-Part-1%3A-Introduction-to-Virtual-Memory#what-is-virtual-memory)
+    * [Advanced Frames and Protections](./Virtual-Memory%2C-Part-1%3A-Introduction-to-Virtual-Memory#advanced-frames-and-page-protections)
 * [[Pipes, Part 1: Introduction to pipes]]
 * [[Pipes, Part 2: Pipe programming secrets]]
-    * [Pipe Gotchas](https://github.com/angrave/SystemProgramming/wiki/Pipes%2C-Part-2%3A-Pipe-programming-secrets#pipe-gotchas)
-    * [Named Pipes](https://github.com/angrave/SystemProgramming/wiki/Pipes%2C-Part-2%3A-Pipe-programming-secrets#named-pipes)
+    * [Pipe Gotchas](./Pipes%2C-Part-2%3A-Pipe-programming-secrets#pipe-gotchas)
+    * [Named Pipes](./Pipes%2C-Part-2%3A-Pipe-programming-secrets#named-pipes)
 * [[ Files, Part 1: Working with files]]
 * [[ Scheduling, Part 1: Scheduling Processes ]]
-    * [Thinking about Scheduling](https://github.com/angrave/SystemProgramming/wiki/Scheduling%2C-Part-1%3A-Scheduling-Processes#thinking-about-scheduling)
-    * [Measures of Efficiency](https://github.com/angrave/SystemProgramming/wiki/Scheduling%2C-Part-1%3A-Scheduling-Processes#measures-of-efficiency)
+    * [Thinking about Scheduling](./Scheduling%2C-Part-1%3A-Scheduling-Processes#thinking-about-scheduling)
+    * [Measures of Efficiency](./Scheduling%2C-Part-1%3A-Scheduling-Processes#measures-of-efficiency)
 * [[ Scheduling, Part 2: Scheduling Processes: Algorithms ]]
 * [[ IPC Review Questions]]
 
@@ -145,27 +145,27 @@ Welcome to the SystemProgramming-zh wiki!
 
 ## 9. File Systems
 * [[ File System, Part 1: Introduction ]]
-    * [Navigation/Terminology](https://github.com/angrave/SystemProgramming/wiki/File-System%2C-Part-1%3A-Introduction#navigationterminology)
-    * [What's a File System?](https://github.com/angrave/SystemProgramming/wiki/File-System%2C-Part-1%3A-Introduction#so-whats-a-file-system)
+    * [Navigation/Terminology](./File-System%2C-Part-1%3A-Introduction#navigationterminology)
+    * [What's a File System?](./File-System%2C-Part-1%3A-Introduction#so-whats-a-file-system)
 * [[ File System, Part 2: Files are inodes]]
 * [[ File System, Part 3: Permissions ]]
 * [[ File System, Part 4: Working with directories ]]
 * [[ File System, Part 5: Virtual file systems ]]
 * [[ File System, Part 6: Memory mapped files and Shared memory ]]
 * [[ File System, Part 7: Scalable and Reliable Filesystems ]]
-    * [Reliability with a Single Disk](https://github.com/angrave/SystemProgramming/wiki/File-System%2C-Part-7%3A-Scalable-and-Reliable-Filesystems#reliable-single-disk-filesystems)
-    * [Redundancy](https://github.com/angrave/SystemProgramming/wiki/File-System%2C-Part-7%3A-Scalable-and-Reliable-Filesystems#redundancy)
+    * [Reliability with a Single Disk](./File-System%2C-Part-7%3A-Scalable-and-Reliable-Filesystems#reliable-single-disk-filesystems)
+    * [Redundancy](./File-System%2C-Part-7%3A-Scalable-and-Reliable-Filesystems#redundancy)
 * [[ File System, Part 8: Removing preinstalled malware from an Android device ]]
 * [[ File System, Part 9: Disk blocks example ]]
 * [[ File Systems Review Questions ]]
 
 ## 10. Signals
 * [[Process Control, Part 1: Wait macros, using signals]]
-   * [Wait Macros](https://github.com/angrave/SystemProgramming/wiki/Process-Control%2C-Part-1%3A-Wait-macros%2C-using-signals#wait-macros)
-   * [Signals](https://github.com/angrave/SystemProgramming/wiki/Process-Control%2C-Part-1%3A-Wait-macros%2C-using-signals#signals)
+   * [Wait Macros](./Process-Control%2C-Part-1%3A-Wait-macros%2C-using-signals#wait-macros)
+   * [Signals](./Process-Control%2C-Part-1%3A-Wait-macros%2C-using-signals#signals)
 * [[ Signals, Part 2: Pending Signals and Signal Masks ]]
-   * [Signals in Depth](https://github.com/angrave/SystemProgramming/wiki/Signals,-Part-2:-Pending-Signals-and-Signal-Masks#signals-in-depth)
-   * [Disposition in Threads/Children](https://github.com/angrave/SystemProgramming/wiki/Signals,-Part-2:-Pending-Signals-and-Signal-Masks#disposition-in-threadschildren)
+   * [Signals in Depth](./Signals,-Part-2:-Pending-Signals-and-Signal-Masks#signals-in-depth)
+   * [Disposition in Threads/Children](./Signals,-Part-2:-Pending-Signals-and-Signal-Masks#disposition-in-threadschildren)
 * [[ Signals, Part 3: Raising signals ]]
 * [[ Signals, Part 4: Sigaction ]]
 * [[ Signals Review Questions ]]
